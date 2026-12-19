@@ -5,6 +5,8 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+## [2.1.0-pl] - 2026-12-20
+
 ### Added
 
 - Системная настройка `frontendmanager_frontend_index`: z-index панели (по умолчанию 1040) (#76).
