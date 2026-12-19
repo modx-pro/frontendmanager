@@ -45,7 +45,7 @@ class frontendManager {
 
 	public function initialize($ctx = 'web', $scriptProperties = array()){
 		if (!$this->pdoTools) {
-			return;
+			return false;
 		}
 
 		$this->config = array_merge($this->config, $scriptProperties);
