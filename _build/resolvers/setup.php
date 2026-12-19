@@ -103,22 +103,32 @@ $installPackage = function ($packageName, array $packageData) use ($modx, $messa
 		return ['success' => 0, 'message' => $message('provider_not_found', ['package' => $packageName])];
 	}
 
+	// latest() returns every release of the package, newest first in common installs.
+	$rows = [];
 	try {
-		$result = $provider->find(['query' => $packageName]);
+		$rows = $provider->latest($packageName);
 	}
 	catch (Exception $e) {
-		$result = null;
+		$rows = [];
 	}
-	// find() normally returns [total, rows], but some versions return rows only.
-	$rows = [];
-	if (is_array($result)) {
-		if (isset($result[1]) && is_array($result[1])) {
-			$rows = $result[1];
+	if (!is_array($rows) || !$rows) {
+		try {
+			$result = $provider->find(['query' => $packageName]);
 		}
-		elseif (isset($result[0]) && is_array($result[0]) && isset($result[0]['name'])) {
-			$rows = $result;
+		catch (Exception $e) {
+			$result = null;
+		}
+		// find() normally returns [total, rows], but some versions return rows only.
+		if (is_array($result)) {
+			if (isset($result[1]) && is_array($result[1])) {
+				$rows = $result[1];
+			}
+			elseif (isset($result[0]) && is_array($result[0]) && isset($result[0]['name'])) {
+				$rows = $result;
+			}
 		}
 	}
+
 	$candidates = array_values(array_filter($rows, function ($item) use ($packageName) {
 		return isset($item['name']) && strtolower($item['name']) === strtolower($packageName);
 	}));
@@ -129,13 +139,14 @@ $installPackage = function ($packageName, array $packageData) use ($modx, $messa
 		])];
 	}
 
-	// Try the newest package that supports this MODX version first.
+	// Try the newest release first and fall back to older ones.
 	usort($candidates, function ($a, $b) use ($getVersion) {
 		return version_compare($getVersion($b), $getVersion($a));
 	});
 
 	$requiredVersion = '0';
 	$response = null;
+	$requirementResponse = null;
 	foreach ($candidates as $candidate) {
 		$minimum = !empty($candidate['minimum_supports']) ? $candidate['minimum_supports'] : '0';
 		if (version_compare($minimum, $requiredVersion, '>')) {
@@ -167,21 +178,24 @@ $installPackage = function ($packageName, array $packageData) use ($modx, $messa
 			? $attributes['requires']
 			: [];
 		$unsatisfied = [];
-		foreach ($requires as $dependency => $constraint) {
-			if ($dependency === 'php' && !xPDOTransport::satisfies(PHP_VERSION, $constraint)) {
-				$unsatisfied[] = 'php ' . $constraint;
-			}
-			elseif ($dependency === 'modx' && !xPDOTransport::satisfies($modxVersion, $constraint)) {
-				$unsatisfied[] = 'modx ' . $constraint;
-			}
+		if (isset($requires['php']) && !xPDOTransport::satisfies(PHP_VERSION, $requires['php'])) {
+			$unsatisfied['php'] = $requires['php'];
+		}
+		if (isset($requires['modx']) && !xPDOTransport::satisfies($modxVersion, $requires['modx'])) {
+			$unsatisfied['modx'] = $requires['modx'];
 		}
 		if ($unsatisfied) {
+			// This release does not fit: drop it and try an older one.
 			$package->remove();
 			@unlink($modx->getOption('core_path') . 'packages/' . $candidate['signature'] . '.transport.zip');
-			$response = ['success' => 0, 'message' => $message('unsatisfied', [
+			$requiresText = [];
+			foreach ($unsatisfied as $dependency => $constraint) {
+				$requiresText[] = $dependency . ' ' . $constraint;
+			}
+			$requirementResponse = ['success' => 0, 'message' => $message('unsatisfied', [
 				'package' => $packageName,
 				'signature' => $candidate['signature'],
-				'requires' => implode(', ', $unsatisfied),
+				'requires' => implode(', ', $requiresText),
 				'php' => PHP_VERSION,
 				'modx' => $modxVersion,
 			])];
@@ -192,20 +206,22 @@ $installPackage = function ($packageName, array $packageData) use ($modx, $messa
 			return ['success' => 1, 'message' => $message('installed', ['package' => $packageName])];
 		}
 
-		// Does not fit this PHP/MODX build (for example a PHP requirement): try an older release.
-		$package->remove();
-		@unlink($modx->getOption('core_path') . 'packages/' . $candidate['signature'] . '.transport.zip');
+		// Not a requirement problem: keep the package so it can be retried by hand.
 		$response = ['success' => 0, 'message' => $message('install_failed', ['package' => $packageName])];
+		break;
 	}
 
-	if ($response === null) {
-		$requirement = version_compare($requiredVersion, '0', '>')
-			? $message('requirement', ['version' => $requiredVersion])
-			: '';
-		$response = ['success' => 0, 'message' => $message('not_compatible', ['package' => $packageName, 'requirement' => $requirement])];
+	if ($requirementResponse) {
+		return $requirementResponse;
+	}
+	if ($response) {
+		return $response;
 	}
 
-	return $response;
+	$requirement = version_compare($requiredVersion, '0', '>')
+		? $message('requirement', ['version' => $requiredVersion])
+		: '';
+	return ['success' => 0, 'message' => $message('not_compatible', ['package' => $packageName, 'requirement' => $requirement])];
 };
 
 $success = true;
