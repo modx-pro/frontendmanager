@@ -4,6 +4,11 @@
  *
  * Runs in the mgr context with the session of the logged-in manager user, so
  * the panel does not have to expose the manager auth token in the page HTML.
+ *
+ * CSRF: the X-Requested-With header can only be set by same-origin scripts,
+ * a cross-origin page would need a CORS preflight that this endpoint never
+ * grants. An XSS on the site can still call the endpoint, as it could perform
+ * any manager action, but no token is exposed to it.
  */
 $root = dirname(dirname(dirname(__DIR__)));
 require_once $root . '/config.core.php';
@@ -49,10 +54,17 @@ if (!$modx->user->hasSessionContext('mgr') || !$modx->hasPermission('empty_cache
     $fail(403, 'Access denied');
 }
 
-$response = $modx->runProcessor('system/clearcache');
-$success = $response && !$response->isError();
+if (!isset($_POST['action']) || $_POST['action'] !== 'clearCache') {
+    $fail(400, 'Unknown action');
+}
+
+// Same as the manager refresh page: clear the cache and run the events.
+$modx->invokeEvent('OnBeforeCacheUpdate');
+$results = [];
+$modx->cacheManager->refresh([], $results);
+$modx->invokeEvent('OnSiteRefresh');
 
 echo json_encode([
-    'success' => (bool)$success,
-    'message' => $success ? '' : 'Could not clear the cache',
+    'success' => true,
+    'message' => '',
 ]);

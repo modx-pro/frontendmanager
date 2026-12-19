@@ -65,7 +65,7 @@ class frontendManager {
 			'position' => $this->config['position'],
 			'offset' => $this->config['offset'],
 			'hover' => $this->config['hover'],
-			'connectorUrl' => $this->config['assetsUrl'] . 'connector.php',
+			'connectorUrl' => MODX_ASSETS_URL . 'components/frontendmanager/connector.php',
 			'modal' => [
 				'textModalLoad' => $this->modx->lexicon('frontendmanager_text_modal_load'),
 				'textModalTitle' => $this->modx->lexicon('frontendmanager_manager_title'),
@@ -87,7 +87,10 @@ class frontendManager {
 
 		// The panel chunk is written in Fenom syntax: do not depend on pdotools_fenom_default.
 		$this->pdoTools->config['useFenom'] = true;
-		$chunk_fm = $this->pdoTools->getChunk($this->modx->getOption('frontendmanager_frontend_tpl', NULL, 'tpl.frontendmanager.panel'), ['orders_url' => $this->getOrdersUrl()]);
+		$chunk_fm = $this->pdoTools->getChunk($this->modx->getOption('frontendmanager_frontend_tpl', NULL, 'tpl.frontendmanager.panel'), [
+			'orders_url' => $this->getOrdersUrl(),
+			'can_clear_cache' => $this->modx->hasPermission('empty_cache'),
+		]);
 
 		$assets = join(PHP_EOL, $assets);
 

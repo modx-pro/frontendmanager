@@ -9,6 +9,8 @@
 		<a href="{'manager_url' | config}?id=0&a=context/update&key={$_modx->context.key}" data-action="iframe" aria-label="{'frontendmanager_btn_context' | lexicon}"><span class="fm-icon-context"></span> <span class="fm-link-text">{'frontendmanager_btn_context' | lexicon}</span></a>
 		<a href="{'manager_url' | config}?a=system/settings" data-action="iframe" aria-label="{'frontendmanager_btn_settings' | lexicon}"><span class="fm-icon-settings"></span> <span class="fm-link-text">{'frontendmanager_btn_settings' | lexicon}</span></a>
 		<a href="{'manager_url' | config}?a=system/event" data-action="iframe" aria-label="{'frontendmanager_btn_log' | lexicon}"><span class="fm-icon-log"></span><span class="fm-link-text">{'frontendmanager_btn_log' | lexicon}</span></a>
+		{if $can_clear_cache}
 		<a href="#" data-action="cache" aria-label="{'frontendmanager_btn_cache' | lexicon}"><span class="fm-icon-cache"></span><span class="fm-link-text">{'frontendmanager_btn_cache' | lexicon}</span></a>
+		{/if}
 	</div>
 </div>
