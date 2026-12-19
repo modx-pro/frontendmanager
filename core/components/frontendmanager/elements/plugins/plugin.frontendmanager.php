@@ -17,8 +17,17 @@ switch ($modx->event->name) {
         break;
     case 'OnBeforeManagerPageInit':
         if (!empty($_GET['frame'])) {
-		$modx->regClientCSS(MODX_ASSETS_URL.'components/frontendmanager/css/mgr/'.$modx->getOption('frontendmanager_manager_css', NULL, 'manager.css'));
-		$modx->regClientStartupScript(MODX_ASSETS_URL.'components/frontendmanager/js/mgr/'.$modx->getOption('frontendmanager_manager_js', NULL, 'manager.js'));
+		require_once MODX_CORE_PATH . 'components/frontendmanager/model/frontendmanager/frontendmanager.class.php';
+		$managerCss = 'mgr/' . $modx->getOption('frontendmanager_manager_css', NULL, 'manager.css');
+		$managerJs = 'mgr/' . $modx->getOption('frontendmanager_manager_js', NULL, 'manager.js');
+		$modx->regClientCSS(frontendManager::versionAssetUrl(
+			MODX_ASSETS_URL . 'components/frontendmanager/css/' . $managerCss,
+			MODX_ASSETS_PATH . 'components/frontendmanager/css/' . $managerCss
+		));
+		$modx->regClientStartupScript(frontendManager::versionAssetUrl(
+			MODX_ASSETS_URL . 'components/frontendmanager/js/' . $managerJs,
+			MODX_ASSETS_PATH . 'components/frontendmanager/js/' . $managerJs
+		));
         }
         break;
     default:
