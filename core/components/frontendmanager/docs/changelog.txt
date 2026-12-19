@@ -25,7 +25,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### Fixed
 
-- Cookie `fm-hide`: исправлен регэксп (в template literal `\s` не пробел), добавлен `path=/; SameSite=Lax` (#46).
+- Cookie `fm-hide`: разбор без регэкспа, `path=/; SameSite=Lax`, удаление при выключении и миграция старой cookie каталога (#46).
 - Ассеты панели и менеджера подключаются с версией (`?v=filemtime`), чтобы браузер не держал старые файлы после обновления (#45).
 - Очистка кэша из панели FM: используется коннектор `system/clearcache` вместо неработающего в MODX 3 `?a=system/refresh_site` (#30).
 - Сдвиг контента админки вправо в MODX 3: правило `#modx-content` объединено в одно, добавлен `left: 0`.
