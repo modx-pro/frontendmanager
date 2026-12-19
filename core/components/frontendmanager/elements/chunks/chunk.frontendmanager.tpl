@@ -1,5 +1,5 @@
 <div id="frontendManager" class="fm-panel">
-	<a href="{'manager_url' | config}" target="_blank" class="fm-mode" aria-label="{'frontendmanager_manager_title' | lexicon}"><img src="{'manager_url' | config}templates/default/images/modx-icon-color.svg" alt=""></a>
+	<a href="{'manager_url' | config}" target="_blank" rel="noopener noreferrer" class="fm-mode" aria-label="{'frontendmanager_manager_title' | lexicon}"><img src="{'manager_url' | config}templates/default/images/modx-icon-color.svg" alt=""></a>
 	<div class="fm-row">
 		<a href="{'manager_url' | config}?a=resource/update&id={$_modx->resource.id}" data-action="iframe" aria-label="{'frontendmanager_btn_edit' | lexicon}"><span class="fm-icon-edit"></span> <span class="fm-link-text">{'frontendmanager_btn_edit' | lexicon}</span></a>
 		<a href="{'manager_url' | config}?a=security/user" data-action="iframe" aria-label="{'frontendmanager_btn_users' | lexicon}"><span class="fm-icon-user"></span> <span class="fm-link-text">{'frontendmanager_btn_users' | lexicon}</span></a>
