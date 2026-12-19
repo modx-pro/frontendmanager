@@ -1,12 +1,12 @@
 <?php
 class frontendManager {
-	/* @var modX $modx */
+	/** @var modX $modx */
 	public $modx;
 	/** @var array $config */
 	public $config = array();
 	/** @var array $initialized */
 	public $initialized = array();
-	/** @var pdoFetch $pdoTools */
+	/** @var pdoFetch|null $pdoTools */
 	public $pdoTools;
 
 	/**
