@@ -12,7 +12,7 @@ function createJar() {
   const document = {
     get cookie() {
       return [...jar.entries()]
-        .sort((a, b) => b[0].split('|')[1].length - a[0].split('|')[1].length)
+        .toSorted((a, b) => b[0].split('|')[1].length - a[0].split('|')[1].length)
         .map(([key, value]) => key.split('|')[0] + '=' + value)
         .join('; ');
     },

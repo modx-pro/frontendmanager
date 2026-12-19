@@ -19,7 +19,9 @@ const frontendManager = {
 		this.panel = document.querySelector(this.config.panel);
 
 		document.body.classList.add('fm', `fm-pos-${frontendManagerConfig.position}`);
-		this.getCookie(cookieKey) && document.body.classList.add(cookieKey);
+		if (this.getCookie(cookieKey)) {
+			document.body.classList.add(cookieKey);
+		}
 
 		this.panel.querySelectorAll(':scope a[data-action="iframe"]')
 			.forEach((i) => i.addEventListener('click', (e) => {
@@ -146,7 +148,7 @@ const frontendManager = {
 					}
 				});
 			}
-			catch (e) {
+			catch {
 				// Cross-origin iframe: the Escape handler stays on the parent document.
 			}
 		});

@@ -54,7 +54,7 @@ test('clearing the cache from the panel reloads the page', async ({ page }) => {
     test.skip(true, 'the user has no empty_cache permission');
   }
 
-  await page.evaluate(() => { window.__fmBeforeReload = true; });
+  await page.evaluate(() => { window.fmBeforeReload = true; });
   const loaded = page.waitForEvent('load');
   const responded = page.waitForResponse((response) => response.url().includes('connector.php') && response.request().method() === 'POST');
   await link.click();
@@ -62,5 +62,5 @@ test('clearing the cache from the panel reloads the page', async ({ page }) => {
   const response = await responded;
   expect(response.ok()).toBeTruthy();
   await loaded;
-  expect(await page.evaluate(() => window.__fmBeforeReload)).toBeUndefined();
+  expect(await page.evaluate(() => window.fmBeforeReload)).toBeUndefined();
 });

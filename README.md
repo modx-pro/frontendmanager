@@ -72,6 +72,7 @@ The iframe can open not only the links of the FrontendManager panel but any mana
 
 - PHP tests: `composer install && vendor/bin/phpunit`
 - JS unit tests: `npm install && npm run test:js`
+- JS lint and syntax check: `npm run lint:js && npm run check:syntax`
 - E2E tests (Playwright): start a MODX stand with admin / AdminAdmin1 and run `FM_E2E_BASE_URL=http://127.0.0.1:18090 npm run test:e2e`
 
 ## Requirements

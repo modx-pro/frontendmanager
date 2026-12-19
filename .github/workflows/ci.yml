@@ -36,7 +36,15 @@ jobs:
           tools: composer
       - run: composer install --no-interaction --prefer-dist
       - run: vendor/bin/phpunit
+
+  js:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - run: node --test tests/js/*.test.mjs
+      - run: npm ci
+      - run: npm run lint:js
+      - run: npm run check:syntax
+      - run: npm run test:js
