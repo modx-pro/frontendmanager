@@ -27,6 +27,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - Панель FM рендерится через Fenom независимо от `pdotools_fenom_default` (#39).
 - Плагин frontendmanager: проверка `$_GET['frame']` без warning на PHP 8 (#40).
 - Класс frontendManager: свойства объявлены явно, без deprecation на PHP 8.2+ (#41).
+- Отсутствие pdoTools в рантайме больше не вызывает fatal: пишется ошибка в лог, панель не выводится (#42).
 
 ## [2.0.0-pl] - 2023-09-13
 

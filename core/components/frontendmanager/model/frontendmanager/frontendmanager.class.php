@@ -41,11 +41,18 @@ class frontendManager {
 		$this->modx->lexicon->load('frontendmanager:default');
 
 		$this->pdoTools = $this->modx->getService('pdoFetch');
+		if (!$this->pdoTools) {
+			$this->modx->log(modX::LOG_LEVEL_ERROR, '[frontendManager] pdoTools is not installed, the frontend panel is disabled. Install pdoTools from the package manager.');
+			return;
+		}
 		$this->pdoTools->setConfig($this->config);
 	}
 
 
 	public function initialize($ctx = 'web', $scriptProperties = array()){
+		if (!$this->pdoTools) {
+			return false;
+		}
 
 		$this->config = array_merge($this->config, $scriptProperties);
 		if (!empty($this->initialized[$ctx])) {
