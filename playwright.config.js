@@ -5,7 +5,7 @@ module.exports = defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? 'github' : 'list',
   use: {
-    baseURL: process.env.FM_E2E_BASE_URL || 'http://127.0.0.1:18090',
+    baseURL: process.env.FM_E2E_BASE_URL || 'http://127.0.0.1:8080',
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',
   },

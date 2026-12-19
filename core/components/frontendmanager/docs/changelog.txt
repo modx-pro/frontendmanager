@@ -16,6 +16,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - E2E smoke на Playwright: панель, iframe, Escape и очистка кэша на реальном MODX-стенде, запуск в CI (#68).
 - JS-линтинг oxlint и прогон JS-тестов в CI (#69).
 - Dev-окружение в репозитории: `docker-compose.yml`, `docker/` и `scripts/dev-up.sh` для MODX 2/3 (#70).
+- Документация: README.ru.md, CONTRIBUTING, SECURITY, PR-шаблон и раздел о поддержке браузеров (#72).
 - Workflow релиза: сборка по тегу и transport.zip в GitHub Release, переиспользуемый package.yml (#66).
 
 ### Changed

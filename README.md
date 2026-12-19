@@ -5,6 +5,8 @@
 [![pdoTools](https://img.shields.io/badge/pdoTools-required-3B5C69)](https://github.com/modx-pro/pdoTools)
 [![License](https://img.shields.io/badge/license-GPL--2.0-blue)](core/components/frontendmanager/docs/license.txt)
 
+Russian version: [README.ru.md](README.ru.md).
+
 **FrontendManager (FM)** is a **MODX Revolution** management panel rendered right on the frontend of the site: quick access to page editing, users, context settings and other manager sections in a modal iframe, without leaving the page.
 
 The component loads the manager frame and injects a bit of CSS to hide the unnecessary blocks.
@@ -78,13 +80,17 @@ The iframe can open not only the links of the FrontendManager panel but any mana
 - PHP tests: `composer install && vendor/bin/phpunit`
 - JS unit tests: `npm install && npm run test:js`
 - JS lint and syntax check: `npm run lint:js && npm run check:syntax`
-- E2E tests (Playwright): start a MODX stand with admin / AdminAdmin1 and run `FM_E2E_BASE_URL=http://127.0.0.1:18090 npm run test:e2e`
+- E2E tests (Playwright): start a MODX stand with admin / AdminAdmin1 and run `FM_E2E_BASE_URL=http://127.0.0.1:8080 npm run test:e2e`
 
 ## Requirements
 
 - **MODX Revolution**: >= 2.7 (2.x and 3.x)
 - **PHP**: >= 7.4
 - **pdoTools**: required dependency (installed automatically)
+
+### Browsers
+
+The panel targets modern browsers: it needs ES2019+, `fetch`, and `:scope` in JS selectors; the CSS uses custom properties and flexbox `gap`. `ResizeObserver` is used when available, with a `resize` fallback. Internet Explorer is not supported.
 
 ## License
 
