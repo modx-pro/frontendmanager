@@ -9,10 +9,18 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 - Системная настройка `frontendmanager_frontend_offset`: сдвиг страницы на высоту панели FM (по умолчанию выключена).
 - Системная настройка `frontendmanager_frontend_hover`: раскрытие скрытой панели FM при наведении или фокусе (по умолчанию выключена).
+- Описание настроек `frontendmanager_ignore_resources` и `frontendmanager_ignore_templates` и пример открытия ссылок в iframe панели в README (#28).
+
+### Changed
+
+- Билдер переработан по образцу FetchIt: единый `_build/build.php`, `_build/config.inc.php`, `_build/elements/` и `_build/resolvers/`.
+- Минимальные требования: MODX 2.7 и PHP 7.4.
+- README переведён на английский и структурирован: бейджи, таблица настроек, разделы установки и требований.
 
 ### Fixed
 
 - Сдвиг контента админки вправо в MODX 3: правило `#modx-content` объединено в одно, добавлен `left: 0`.
+- Автоустановка pdoTools при установке компонента: проверка уже установленного пакета, `version_compare`, обработка ошибок провайдера (#31).
 
 ## [2.0.0-pl] - 2023-09-13
 
