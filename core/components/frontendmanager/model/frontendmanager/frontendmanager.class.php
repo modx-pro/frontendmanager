@@ -23,7 +23,8 @@ class frontendManager {
 			'assetsUrl' => $assetsUrl,
 			'cssUrl' => $assetsUrl . 'css/',
 			'jsUrl' => $assetsUrl . 'js/',
-			'position' => $this->modx->getOption('frontendmanager_frontend_position', null, 'top'),
+			'position' => self::normalizePosition($this->modx->getOption('frontendmanager_frontend_position', null, 'top')),
+			'index' => self::normalizeIndex($this->modx->getOption('frontendmanager_frontend_index', null, 1040)),
 			'offset' => (bool)$this->modx->getOption('frontendmanager_frontend_offset', null, false),
 			'hover' => (bool)$this->modx->getOption('frontendmanager_frontend_hover', null, false),
 			'corePath' => $corePath,
@@ -83,6 +84,7 @@ class frontendManager {
 		$cssFile = 'css/web/' . $this->modx->getOption('frontendmanager_frontend_css', NULL, 'frontend.css');
 		$jsFile = 'js/web/' . $this->modx->getOption('frontendmanager_frontend_js', NULL, 'frontend.js');
 		$assets[] = '<link rel="stylesheet" href="' . $this->getAssetUrl($cssFile) . '" type="text/css">';
+		$assets[] = '<style>:root { --fm-index: ' . $this->config['index'] . '; }</style>';
 		$assets[] = '<script defer>frontendManagerConfig=' . $this->modx->toJSON($config_js) . ';</script>';
 		$assets[] = '<script src="' . $this->getAssetUrl($jsFile) . '" defer></script>';
 
@@ -104,6 +106,26 @@ class frontendManager {
 
 		$output = preg_replace("/(<\/head>)/i", $assets . "\n\\1", $output, 1);
 		$output = preg_replace("/(<\/body>)/i", $chunk_fm . "\n\\1", $output, 1);
+	}
+
+	/**
+	 * Only top and bottom are supported.
+	 * @param string $position
+	 * @return string
+	 */
+	public static function normalizePosition($position) {
+		return in_array($position, ['top', 'bottom'], true) ? $position : 'top';
+	}
+
+	/**
+	 * The panel z-index.
+	 * @param mixed $index
+	 * @return int
+	 */
+	public static function normalizeIndex($index) {
+		$index = (int)$index;
+
+		return $index > 0 ? $index : 1040;
 	}
 
 	/**

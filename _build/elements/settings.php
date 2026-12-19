@@ -31,6 +31,11 @@ return [
         'value' => '0',
         'area' => 'frontendmanager_frontend',
     ],
+    'frontendmanager_frontend_index' => [
+        'xtype' => 'numberfield',
+        'value' => 1040,
+        'area' => 'frontendmanager_frontend',
+    ],
     'frontendmanager_contenttypes' => [
         'xtype' => 'textfield',
         'value' => '1',

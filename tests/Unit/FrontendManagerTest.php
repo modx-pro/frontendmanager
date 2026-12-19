@@ -43,4 +43,18 @@ class FrontendManagerTest extends TestCase
             frontendManager::versionAssetUrl('/assets/fm.css', '/missing/fm.css')
         );
     }
+
+    public function testNormalizePosition()
+    {
+        $this->assertSame('bottom', frontendManager::normalizePosition('bottom'));
+        $this->assertSame('top', frontendManager::normalizePosition('left'));
+        $this->assertSame('top', frontendManager::normalizePosition(''));
+    }
+
+    public function testNormalizeIndex()
+    {
+        $this->assertSame(2000, frontendManager::normalizeIndex('2000'));
+        $this->assertSame(1040, frontendManager::normalizeIndex(0));
+        $this->assertSame(1040, frontendManager::normalizeIndex('bad'));
+    }
 }

@@ -7,6 +7,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### Added
 
+- Системная настройка `frontendmanager_frontend_index`: z-index панели (по умолчанию 1040) (#76).
 - Событие `OnFrontendManagerPanelItems` для добавления своих пунктов в панель FM: плагин возвращает массив элементов с ключами `url`, `icon`, `label`, `action` (#74).
 - Системная настройка `frontendmanager_frontend_offset`: сдвиг страницы на высоту панели FM (по умолчанию выключена).
 - Системная настройка `frontendmanager_frontend_hover`: раскрытие скрытой панели FM при наведении или фокусе (по умолчанию выключена).
@@ -22,6 +23,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### Changed
 
+- Позиция панели валидируется: неизвестное значение `frontendmanager_frontend_position` заменяется на `top` (#76).
 - Пункты меню панели FM выводятся по правам MODX: `edit_document`, `edit_user`, `edit_context`, `settings`, `error_log_view`, `empty_cache` (#74).
 - Модалка панели FM: `role="dialog"`, `aria-modal`, `aria-label`, фокус переходит на кнопку закрытия и удерживается в диалоге, у кнопки есть доступное имя, убрана лишняя точка фокуса у панели (#75).
 - Меню панели FM собирается из массива элементов и рендерится Fenom-циклом вместо захардкоженных ссылок (#50).
@@ -32,6 +34,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### Removed
 
+- Демо-страница шрифта `flaticon.html` из пакета (#76).
 - Неработающий `index.class.php` и ключ `connectorUrl` в конфиге, ведущий на несуществующий `connector.php` (#43).
 - Неиспользуемая библиотека ContentTools в `assets/components/frontendmanager/vendor/contenttools/` (#44). При обновлении старый каталог удаляется резолвером `cleanup`.
 
