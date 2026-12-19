@@ -36,7 +36,8 @@ const frontendManager = {
 		document.querySelectorAll(`.${className.modeButton}`)
 			.forEach((i) => i.addEventListener('click', (e) => {
 				e.preventDefault();
-				document.cookie = `${cookieKey}=${document.body.classList.contains(cookieKey) ? '' : '1'}`;
+				const hidden = document.body.classList.contains(cookieKey);
+				this.setCookie(cookieKey, hidden ? '' : '1');
 				document.body.classList.toggle(cookieKey);
 				if (frontendManagerConfig.offset) {
 					this.updatePanelHeight();
@@ -141,9 +142,27 @@ const frontendManager = {
 		document.body.style.paddingRight = '';
 		this.iframe.src = '';
 	},
+	setCookie(name, value) {
+		if (value) {
+			document.cookie = `${name}=${value}; path=/; SameSite=Lax`;
+		}
+		else {
+			document.cookie = `${name}=; path=/; max-age=0`;
+		}
+
+		// Drop a cookie scoped to the current directory by an earlier version.
+		const dir = window.location.pathname.replace(/[^/]*$/, '');
+		if (dir !== '/') {
+			document.cookie = `${name}=; path=${dir}; max-age=0`;
+		}
+	},
 	getCookie(name) {
-		const result = document.cookie.match(`(^|[^;]+)\s*${name}\s*=\s*([^;]+)`);
-		return result ? decodeURIComponent(result.pop()) : undefined;
+		const prefix = name + '=';
+		const cookie = document.cookie.split(';')
+			.map((entry) => entry.trim())
+			.find((entry) => entry.indexOf(prefix) === 0);
+		const value = cookie ? decodeURIComponent(cookie.slice(prefix.length)) : '';
+		return value || undefined;
 	}
 };
 
