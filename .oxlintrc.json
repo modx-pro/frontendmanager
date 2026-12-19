@@ -9,6 +9,13 @@
     "correctness": "error",
     "suspicious": "warn"
   },
+  "rules": {
+    "no-undef": "error"
+  },
+  "globals": {
+    "frontendManagerConfig": "readonly",
+    "Ext": "readonly"
+  },
   "ignorePatterns": [
     "node_modules/**",
     "vendor/**",

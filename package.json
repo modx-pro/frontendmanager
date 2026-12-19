@@ -2,12 +2,13 @@
   "name": "frontendmanager",
   "private": true,
   "engines": {
-    "node": ">=20"
+    "node": "^20.19.0 || >=22.12.0"
   },
   "scripts": {
     "test:e2e": "playwright test",
     "test:js": "node --test tests/js/*.test.mjs",
-    "lint:js": "oxlint assets/components/frontendmanager/js tests/e2e tests/js"
+    "lint:js": "oxlint --deny-warnings assets/components/frontendmanager/js tests/e2e tests/js playwright.config.js",
+    "check:syntax": "node --check assets/components/frontendmanager/js/web/frontend.js && node --check assets/components/frontendmanager/js/mgr/manager.js && node --check playwright.config.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
