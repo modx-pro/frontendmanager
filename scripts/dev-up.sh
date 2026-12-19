@@ -10,12 +10,19 @@ cd "$(dirname "$0")/.."
 docker compose up -d --build
 
 echo "[dev] Waiting for the php container ..."
+ready=0
 for i in $(seq 1 60); do
     if docker compose exec -T php php -v >/dev/null 2>&1; then
+        ready=1
         break
     fi
     sleep 2
 done
+if [ "$ready" != 1 ]; then
+    echo "[dev] The php container did not start:" >&2
+    docker compose logs php >&2
+    exit 1
+fi
 docker compose exec -T php php -v | head -1
 
 docker compose exec -T php bash /src/docker/ensure-modx.sh

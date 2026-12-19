@@ -1,4 +1,4 @@
-name: frontendmanager-dev
+name: ${COMPOSE_PROJECT_NAME:-frontendmanager-dev}
 
 services:
   php:
@@ -33,7 +33,7 @@ services:
     volumes:
       - mysql:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-root}"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot"]
       interval: 5s
       timeout: 5s
       retries: 20

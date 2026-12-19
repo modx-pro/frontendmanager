@@ -1,0 +1,6 @@
+.git
+node_modules
+vendor
+_packages
+playwright-report
+test-results

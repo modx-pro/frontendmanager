@@ -282,7 +282,11 @@ class FrontendManagerPackage
         if (!$package->install()) {
             $this->fail("Could not install {$signature}, see the messages above.");
         }
-        $this->modx->runProcessor('system/clearcache');
+        // runProcessor('system/clearcache') does not resolve in every MODX version.
+        $this->modx->invokeEvent('OnBeforeCacheUpdate');
+        $results = [];
+        $this->modx->cacheManager->refresh([], $results);
+        $this->modx->invokeEvent('OnSiteRefresh');
         $this->modx->log(modX::LOG_LEVEL_INFO, "Installed {$signature}");
     }
 
