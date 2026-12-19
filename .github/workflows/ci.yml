@@ -39,4 +39,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - run: node --test tests/js/*.test.mjs
+      - run: npm ci
+      - run: npm run lint:js
+      - run: npm run test:js

@@ -6,9 +6,11 @@
   },
   "scripts": {
     "test:e2e": "playwright test",
-    "test:js": "node --test tests/js/*.test.mjs"
+    "test:js": "node --test tests/js/*.test.mjs",
+    "lint:js": "oxlint assets/components/frontendmanager/js tests/e2e tests/js"
   },
   "devDependencies": {
-    "@playwright/test": "^1.66.1"
+    "@playwright/test": "^1.66.1",
+    "oxlint": "^1.98.0"
   }
 }

@@ -16,7 +16,7 @@ Ext.onReady(function() {
 });
 
 function reloadFrontendManager(){
-	top.window.location.href = top.window.location.href;
+	top.window.location.reload();
 	/* if(window.allow_reload != false){
 		top.window.location.href = top.window.location.href;
 	}else{
