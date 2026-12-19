@@ -27,5 +27,7 @@ docker compose exec -T php php -v | head -1
 
 docker compose exec -T php bash /src/docker/ensure-modx.sh
 docker compose exec -T php php /src/docker/install-package.php
+# The build runs as root: Apache needs to write its cache and package files.
+docker compose exec -T php chown -R www-data:www-data /work/modx/core/cache /work/modx/core/packages 2>/dev/null || true
 
 echo "[dev] Up: http://localhost:${HTTP_PORT:-8080}/ (admin / AdminAdmin1)"
