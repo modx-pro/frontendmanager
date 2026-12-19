@@ -40,7 +40,6 @@ class frontendManager {
 
 
 	public function initialize($ctx = 'web', $scriptProperties = array()){
-
 		$this->config = array_merge($this->config, $scriptProperties);
 		if (!empty($this->initialized[$ctx])) {
 			return true;
@@ -71,11 +70,32 @@ class frontendManager {
 		$assets[] = '<script defer>frontendManagerConfig=' . $this->modx->toJSON($config_js) . ';</script>';
 		$assets[] = '<script src="' . $this->config['jsUrl'].'web/'.$this->modx->getOption('frontendmanager_frontend_js', NULL, 'frontend.js') . '" defer></script>';
 
-		$chunk_fm = $this->pdoTools->getChunk($this->modx->getOption('frontendmanager_frontend_tpl', NULL, 'tpl.frontendmanager.panel'));
+		$chunk_fm = $this->pdoTools->getChunk($this->modx->getOption('frontendmanager_frontend_tpl', NULL, 'tpl.frontendmanager.panel'), ['orders_url' => $this->getOrdersUrl()]);
 
 		$assets = join(PHP_EOL, $assets);
 
 		$output = preg_replace("/(<\/head>)/i", $assets . "\n\\1", $output, 1);
 		$output = preg_replace("/(<\/body>)/i", $chunk_fm . "\n\\1", $output, 1);
+	}
+
+	/**
+	 * The orders page URL: the system setting or the manager page of the installed shop.
+	 * @return string
+	 */
+	public function getOrdersUrl() {
+		$url = trim((string)$this->modx->getOption('frontendmanager_orders_url', null, ''));
+		if ($url !== '') {
+			return $url;
+		}
+
+		$managerUrl = $this->modx->getOption('manager_url', null, MODX_MANAGER_URL);
+		if ($this->modx->getObject('modNamespace', ['name' => 'minishop3'])) {
+			return $managerUrl . '?a=mgr/orders&namespace=minishop3';
+		}
+		if ($this->modx->getObject('modNamespace', ['name' => 'minishop2'])) {
+			return $managerUrl . '?a=mgr/orders&namespace=minishop2';
+		}
+
+		return '';
 	}
 }

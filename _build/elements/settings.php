@@ -61,4 +61,9 @@ return [
         'value' => 'Administrator',
         'area' => 'frontendmanager_manager',
     ],
+    'frontendmanager_orders_url' => [
+        'xtype' => 'textfield',
+        'value' => '',
+        'area' => 'frontendmanager_frontend',
+    ],
 ];

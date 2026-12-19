@@ -11,6 +11,8 @@ $_lang['setting_frontendmanager_frontend_offset'] = 'Учитывать высо
 $_lang['setting_frontendmanager_frontend_offset_desc'] = 'Сдвигать страницу на высоту панели, чтобы она не перекрывала контент. Для позиции bottom добавляется отступ снизу. По умолчанию выключено. После изменения настройки очистите кэш.';
 $_lang['setting_frontendmanager_frontend_hover'] = 'Раскрывать панель при наведении';
 $_lang['setting_frontendmanager_frontend_hover_desc'] = 'Показывать меню скрытой панели при наведении или фокусе. По умолчанию выключено. После изменения настройки очистите кэш.';
+$_lang['setting_frontendmanager_orders_url'] = 'Ссылка на заказы';
+$_lang['setting_frontendmanager_orders_url_desc'] = 'Если пусто, ссылка определяется по установленному MiniShop2 или MiniShop3. Без магазина пункт «Заказы» не выводится.';
 
 $_lang['area_frontendmanager_manager'] = 'Manager';
 $_lang['setting_frontendmanager_contenttypes'] = 'Типы содержимого';

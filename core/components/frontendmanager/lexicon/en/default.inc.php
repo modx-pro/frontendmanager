@@ -11,6 +11,8 @@ $_lang['setting_frontendmanager_frontend_offset'] = 'Offset page by panel height
 $_lang['setting_frontendmanager_frontend_offset_desc'] = 'Shift the page by the panel height so the panel does not overlap content. For the bottom position the padding is added at the bottom. Disabled by default. Clear the cache after changing this setting.';
 $_lang['setting_frontendmanager_frontend_hover'] = 'Reveal panel on hover';
 $_lang['setting_frontendmanager_frontend_hover_desc'] = 'Show the hidden panel menu on hover or focus. Disabled by default. Clear the cache after changing this setting.';
+$_lang['setting_frontendmanager_orders_url'] = 'Orders URL';
+$_lang['setting_frontendmanager_orders_url_desc'] = 'When empty, the URL is detected from the installed MiniShop2 or MiniShop3. Without a shop the Orders item is not rendered.';
 
 $_lang['area_frontendmanager_manager'] = 'Manager';
 $_lang['setting_frontendmanager_contenttypes'] = 'Allowed content types';
