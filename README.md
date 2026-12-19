@@ -70,6 +70,7 @@ The iframe can open not only the links of the FrontendManager panel but any mana
 
 ## Development
 
+- Dev environment: `scripts/dev-up.sh` starts MODX 2.8.8 on PHP 7.4 at http://localhost:8080 (admin / AdminAdmin1). For MODX 3: `MODX_VERSION=3.2.4-pl PHP_VERSION=8.2 HTTP_PORT=8081 scripts/dev-up.sh`.
 - PHP tests: `composer install && vendor/bin/phpunit`
 - JS unit tests: `npm install && npm run test:js`
 - JS lint and syntax check: `npm run lint:js && npm run check:syntax`

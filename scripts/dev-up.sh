@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Starts the dev environment: MODX + MySQL in Docker, then installs the
+# transport package from this checkout.
+#
+#   scripts/dev-up.sh                     MODX 2.8.8 on PHP 7.4, http://localhost:8080
+#   MODX_VERSION=3.2.4-pl PHP_VERSION=8.2 HTTP_PORT=8081 scripts/dev-up.sh
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+docker compose up -d --build
+
+echo "[dev] Waiting for the php container ..."
+for i in $(seq 1 60); do
+    if docker compose exec -T php php -v >/dev/null 2>&1; then
+        break
+    fi
+    sleep 2
+done
+docker compose exec -T php php -v | head -1
+
+docker compose exec -T php bash /src/docker/ensure-modx.sh
+docker compose exec -T php php /src/docker/install-package.php
+
+echo "[dev] Up: http://localhost:${HTTP_PORT:-8080}/ (admin / AdminAdmin1)"

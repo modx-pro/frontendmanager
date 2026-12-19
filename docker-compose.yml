@@ -1,0 +1,44 @@
+name: frontendmanager-dev
+
+services:
+  php:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        PHP_VERSION: ${PHP_VERSION:-7.4}
+    environment:
+      MODX_VERSION: ${MODX_VERSION:-2.8.8-pl}
+      MODX_ROOT: /work/modx/
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-modx}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      MYSQL_HOST: mysql
+    volumes:
+      # the checkout, read-write: _packages/ is written here (gitignored)
+      - ./:/src
+      # installed MODX tree
+      - modx:/work/modx
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  mysql:
+    image: mariadb:${MARIADB_VERSION:-10.6}
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-modx}
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-root}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+volumes:
+  modx:
+  mysql:
