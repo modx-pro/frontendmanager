@@ -2,6 +2,12 @@
 class frontendManager {
 	/* @var modX $modx */
 	public $modx;
+	/** @var array $config */
+	public $config = array();
+	/** @var array $initialized */
+	public $initialized = array();
+	/** @var pdoFetch $pdoTools */
+	public $pdoTools;
 
 	/**
 	 * @param modX $modx
