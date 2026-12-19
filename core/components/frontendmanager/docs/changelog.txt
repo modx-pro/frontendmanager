@@ -22,6 +22,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### Changed
 
+- Пункты меню панели FM выводятся по правам MODX: `edit_document`, `menu_user`, `edit_context`, `settings`, `error_log_view`, `empty_cache` (#74).
 - Меню панели FM собирается из массива элементов и рендерится Fenom-циклом вместо захардкоженных ссылок (#50).
 - Поддержка MODX 3: README больше не ограничивает версию MODX сверху (#30).
 - Билдер переработан: единый `_build/build.php`, `_build/config.inc.php`, `_build/elements/` и `_build/resolvers/`.
