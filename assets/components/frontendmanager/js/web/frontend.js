@@ -32,10 +32,28 @@ const frontendManager = {
 				e.preventDefault();
 				document.cookie = `${cookieKey}=${document.body.classList.contains(cookieKey) ? '' : '1'}`;
 				document.body.classList.toggle(cookieKey);
+				if (frontendManagerConfig.offset) {
+					this.updatePanelHeight();
+				}
 			}));
 
 		this.createModal();
 		this.panel.classList.add('fm-panel--show');
+
+		if (frontendManagerConfig.offset) {
+			document.body.classList.add('fm-offset');
+			this.updatePanelHeight();
+			if (window.ResizeObserver) {
+				new ResizeObserver(() => this.updatePanelHeight()).observe(this.panel);
+			}
+			else {
+				window.addEventListener('resize', () => this.updatePanelHeight());
+			}
+		}
+	},
+	updatePanelHeight() {
+		const height = this.panel.getBoundingClientRect().height;
+		document.documentElement.style.setProperty('--fm-panel-height', `${height}px`);
 	},
 	createModal() {
 		const { className, id: modalId } = this.config.modal;

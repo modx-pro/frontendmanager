@@ -20,6 +20,7 @@ class frontendManager {
 			'jsUrl' => $assetsUrl . 'js/',
 			'connectorUrl' => $connectorUrl,
 			'position' => $this->modx->getOption('frontendmanager_frontend_position', null, 'top'),
+			'offset' => (bool)$this->modx->getOption('frontendmanager_frontend_offset', null, false),
 			'corePath' => $corePath,
 			'modelPath' => $corePath . 'model/',
 			'chunksPath' => $corePath . 'elements/chunks/',
@@ -50,6 +51,7 @@ class frontendManager {
 			'jsUrl' => $this->config['jsUrl'],
 			'cssUrl' => $this->config['cssUrl'],
 			'position' => $this->config['position'],
+			'offset' => $this->config['offset'],
 			'auth' => $this->modx->user->getUserToken('mgr'),
 			'modal' => [
 				'textModalLoad' => $this->modx->lexicon('frontendmanager_text_modal_load')

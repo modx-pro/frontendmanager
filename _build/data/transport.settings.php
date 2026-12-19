@@ -23,6 +23,11 @@ $tmp = array(
 		'value' => 'top',
 		'area' => 'frontendmanager_frontend',
 	),
+	'frontend_offset' => array(
+		'xtype' => 'combo-boolean',
+		'value' => '0',
+		'area' => 'frontendmanager_frontend',
+	),
 	'contenttypes' => array(
 		'xtype' => 'textfield',
 		'value' => '1',
