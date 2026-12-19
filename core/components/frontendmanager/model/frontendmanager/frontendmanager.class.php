@@ -79,11 +79,11 @@ class frontendManager {
 			return;
 		}
 
-		$cssFile = 'web/' . $this->modx->getOption('frontendmanager_frontend_css', NULL, 'frontend.css');
-		$jsFile = 'web/' . $this->modx->getOption('frontendmanager_frontend_js', NULL, 'frontend.js');
-		$assets[] = '<link rel="stylesheet" href="' . $this->getAssetUrl($this->config['cssUrl'] . $cssFile, MODX_ASSETS_PATH . 'components/frontendmanager/css/' . $cssFile) . '" type="text/css">';
+		$cssFile = 'css/web/' . $this->modx->getOption('frontendmanager_frontend_css', NULL, 'frontend.css');
+		$jsFile = 'js/web/' . $this->modx->getOption('frontendmanager_frontend_js', NULL, 'frontend.js');
+		$assets[] = '<link rel="stylesheet" href="' . $this->getAssetUrl($cssFile) . '" type="text/css">';
 		$assets[] = '<script defer>frontendManagerConfig=' . $this->modx->toJSON($config_js) . ';</script>';
-		$assets[] = '<script src="' . $this->getAssetUrl($this->config['jsUrl'] . $jsFile, MODX_ASSETS_PATH . 'components/frontendmanager/js/' . $jsFile) . '" defer></script>';
+		$assets[] = '<script src="' . $this->getAssetUrl($jsFile) . '" defer></script>';
 
 		// The panel chunk is written in Fenom syntax: do not depend on pdotools_fenom_default.
 		$this->pdoTools->config['useFenom'] = true;
@@ -101,12 +101,30 @@ class frontendManager {
 	 * @param string $path
 	 * @return string
 	 */
-	protected function getAssetUrl($url, $path) {
-		if (is_file($path)) {
-			$url .= (strpos($url, '?') === false ? '?' : '&') . 'v=' . filemtime($path);
+	public static function versionAssetUrl($url, $path) {
+		if (!is_file($path)) {
+			return $url;
 		}
 
-		return $url;
+		return $url . (strpos($url, '?') === false ? '?' : '&') . 'v=' . filemtime($path);
+	}
+
+	/**
+	 * Versioned URL of a frontend asset, relative to the component assets directory.
+	 * @param string $file
+	 * @return string
+	 */
+	protected function getAssetUrl($file) {
+		$url = $this->config['assetsUrl'] . $file;
+		$path = MODX_ASSETS_PATH . 'components/frontendmanager/' . $file;
+
+		// The assets URL can be overridden: map it back to the file system when it points into MODX assets.
+		$assetsUrl = $this->modx->getOption('assets_url', null, MODX_ASSETS_URL);
+		if ($assetsUrl && strpos($url, $assetsUrl) === 0) {
+			$path = MODX_ASSETS_PATH . substr($url, strlen($assetsUrl));
+		}
+
+		return self::versionAssetUrl($url, $path);
 	}
 
 	/**

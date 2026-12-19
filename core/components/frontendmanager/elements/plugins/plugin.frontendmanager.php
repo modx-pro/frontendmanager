@@ -17,12 +17,17 @@ switch ($modx->event->name) {
         break;
     case 'OnBeforeManagerPageInit':
         if (!empty($_GET['frame'])) {
+		require_once MODX_CORE_PATH . 'components/frontendmanager/model/frontendmanager/frontendmanager.class.php';
 		$managerCss = 'mgr/' . $modx->getOption('frontendmanager_manager_css', NULL, 'manager.css');
 		$managerJs = 'mgr/' . $modx->getOption('frontendmanager_manager_js', NULL, 'manager.js');
-		$cssPath = MODX_ASSETS_PATH . 'components/frontendmanager/css/' . $managerCss;
-		$jsPath = MODX_ASSETS_PATH . 'components/frontendmanager/js/' . $managerJs;
-		$modx->regClientCSS(MODX_ASSETS_URL . 'components/frontendmanager/css/' . $managerCss . (is_file($cssPath) ? '?v=' . filemtime($cssPath) : ''));
-		$modx->regClientStartupScript(MODX_ASSETS_URL . 'components/frontendmanager/js/' . $managerJs . (is_file($jsPath) ? '?v=' . filemtime($jsPath) : ''));
+		$modx->regClientCSS(frontendManager::versionAssetUrl(
+			MODX_ASSETS_URL . 'components/frontendmanager/css/' . $managerCss,
+			MODX_ASSETS_PATH . 'components/frontendmanager/css/' . $managerCss
+		));
+		$modx->regClientStartupScript(frontendManager::versionAssetUrl(
+			MODX_ASSETS_URL . 'components/frontendmanager/js/' . $managerJs,
+			MODX_ASSETS_PATH . 'components/frontendmanager/js/' . $managerJs
+		));
         }
         break;
     default:
