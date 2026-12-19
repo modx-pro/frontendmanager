@@ -4,6 +4,9 @@ _packages/
 # Test tooling
 vendor/
 .phpunit.result.cache
+node_modules/
+test-results/
+playwright-report/
 
 # Editor and OS files
 .DS_Store

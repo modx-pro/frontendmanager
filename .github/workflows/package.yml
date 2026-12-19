@@ -23,6 +23,7 @@ jobs:
     env:
       MODX_VERSION: 2.8.8-pl
       MODX_ROOT: ${{ github.workspace }}/modx
+      E2E_PORT: 8080
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
@@ -80,6 +81,41 @@ jobs:
         run: MODX_CORE_PATH="$MODX_ROOT/core/" php _build/build.php
       - name: Smoke check
         run: php _build/ci/smoke.php
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install Node dependencies and the browser
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Start the MODX server
+        run: |
+          php -S 127.0.0.1:${E2E_PORT} -t "$MODX_ROOT" > "$RUNNER_TEMP/modx-server.log" 2>&1 &
+          ready=0
+          for i in $(seq 1 30); do
+            if curl -fsS -o /dev/null http://127.0.0.1:${E2E_PORT}/; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" != 1 ]; then
+            cat "$RUNNER_TEMP/modx-server.log"
+            exit 1
+          fi
+      - name: Run the E2E tests
+        env:
+          FM_E2E_BASE_URL: http://127.0.0.1:${{ env.E2E_PORT }}
+        run: npx playwright test
+      - name: Upload the test report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
       - name: Upload the package
         uses: actions/upload-artifact@v4
         with:
