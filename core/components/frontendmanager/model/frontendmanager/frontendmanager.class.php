@@ -79,9 +79,11 @@ class frontendManager {
 			return;
 		}
 
-		$assets[] = '<link rel="stylesheet" href="' . $this->config['cssUrl'].'web/'.$this->modx->getOption('frontendmanager_frontend_css', NULL, 'frontend.css') . '" type="text/css">';
+		$cssFile = 'web/' . $this->modx->getOption('frontendmanager_frontend_css', NULL, 'frontend.css');
+		$jsFile = 'web/' . $this->modx->getOption('frontendmanager_frontend_js', NULL, 'frontend.js');
+		$assets[] = '<link rel="stylesheet" href="' . $this->getAssetUrl($this->config['cssUrl'] . $cssFile, MODX_ASSETS_PATH . 'components/frontendmanager/css/' . $cssFile) . '" type="text/css">';
 		$assets[] = '<script defer>frontendManagerConfig=' . $this->modx->toJSON($config_js) . ';</script>';
-		$assets[] = '<script src="' . $this->config['jsUrl'].'web/'.$this->modx->getOption('frontendmanager_frontend_js', NULL, 'frontend.js') . '" defer></script>';
+		$assets[] = '<script src="' . $this->getAssetUrl($this->config['jsUrl'] . $jsFile, MODX_ASSETS_PATH . 'components/frontendmanager/js/' . $jsFile) . '" defer></script>';
 
 		// The panel chunk is written in Fenom syntax: do not depend on pdotools_fenom_default.
 		$this->pdoTools->config['useFenom'] = true;
@@ -91,6 +93,20 @@ class frontendManager {
 
 		$output = preg_replace("/(<\/head>)/i", $assets . "\n\\1", $output, 1);
 		$output = preg_replace("/(<\/body>)/i", $chunk_fm . "\n\\1", $output, 1);
+	}
+
+	/**
+	 * Adds the file modification time to the asset URL to bust the browser cache.
+	 * @param string $url
+	 * @param string $path
+	 * @return string
+	 */
+	protected function getAssetUrl($url, $path) {
+		if (is_file($path)) {
+			$url .= (strpos($url, '?') === false ? '?' : '&') . 'v=' . filemtime($path);
+		}
+
+		return $url;
 	}
 
 	/**
