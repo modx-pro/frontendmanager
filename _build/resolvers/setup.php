@@ -1,5 +1,6 @@
 <?php
 /** @var xPDOTransport $transport */
+/** @var array $options */
 if (!($transport instanceof xPDOTransport) || !$transport->xpdo) {
 	return false;
 }
@@ -7,7 +8,10 @@ if (!($transport instanceof xPDOTransport) || !$transport->xpdo) {
 /** @var modX $modx */
 $modx = $transport->xpdo;
 $packages = [
-	'pdoTools' => 'modx.com',
+	'pdoTools' => [
+		'provider' => 'modx.com',
+		'version' => '2.1.0-pl',
+	],
 ];
 
 $allMessages = [
@@ -15,21 +19,23 @@ $allMessages = [
 		'already_installed' => 'Дополнение <b>{package}</b> уже установлено',
 		'provider_not_found' => 'Не найден провайдер пакетов для установки <b>{package}</b>',
 		'not_found' => 'Дополнение <b>{package}</b> не найдено в репозитории {provider}',
-		'minimum_supports' => 'Дополнение <b>{package}</b> несовместимо с этой версией MODX (требуется {version} и новее)',
+		'not_compatible' => 'Дополнение <b>{package}</b> несовместимо с этой версией MODX{requirement}',
+		'requirement' => ' (требуется {version} и новее)',
 		'download_failed' => 'Не удалось скачать дополнение <b>{package}</b>',
 		'not_found_during_installation' => 'Дополнение <b>{package}</b> не найдено при установке',
 		'installed' => 'Дополнение <b>{package}</b> установлено',
-		'install_failed' => 'Не удалось установить дополнение <b>{package}</b>',
+		'install_failed' => 'Не удалось установить дополнение <b>{package}</b>. Установите его вручную в менеджере пакетов, иначе панель FM не будет работать',
 	],
 	'en' => [
 		'already_installed' => 'The add-on <b>{package}</b> is already installed',
 		'provider_not_found' => 'No package provider found to install <b>{package}</b>',
 		'not_found' => 'The add-on <b>{package}</b> was not found in the {provider} repository',
-		'minimum_supports' => 'The add-on <b>{package}</b> is not compatible with this MODX version (requires {version} or newer)',
+		'not_compatible' => 'The add-on <b>{package}</b> is not compatible with this MODX version{requirement}',
+		'requirement' => ' (requires {version} or newer)',
 		'download_failed' => 'Failed to download the add-on <b>{package}</b>',
 		'not_found_during_installation' => 'The add-on <b>{package}</b> was not found during installation',
 		'installed' => 'The add-on <b>{package}</b> has been installed',
-		'install_failed' => 'Failed to install the add-on <b>{package}</b>',
+		'install_failed' => 'Failed to install the add-on <b>{package}</b>. Install it manually in the package manager, otherwise the FM panel will not work',
 	],
 ];
 
@@ -51,15 +57,37 @@ $message = function ($key, array $data = []) use ($messages) {
 };
 
 /**
+ * The version of a package row returned by modTransportProvider::find().
+ * @param array $package
+ * @return string
+ */
+$getVersion = function (array $package) {
+	return isset($package['version-compiled']) ? $package['version-compiled'] : $package['version'];
+};
+
+$versionData = $modx->getVersionData();
+$modxVersion = isset($versionData['full_version']) ? $versionData['full_version'] : '0';
+
+/**
  * Installs a MODX package from a provider.
  * @param string $packageName
- * @param string|null $providerName
+ * @param array $packageData
  * @return array
  */
-$installPackage = function ($packageName, $providerName = null) use ($modx, $message) {
-	// Already installed?
-	if ($modx->getObject('transport.modTransportPackage', ['package_name' => $packageName, 'installed:IS NOT' => null])) {
-		return ['success' => 1, 'message' => $message('already_installed', ['package' => $packageName])];
+$installPackage = function ($packageName, array $packageData) use ($modx, $message, $getVersion, $modxVersion) {
+	$minimumVersion = !empty($packageData['version']) ? $packageData['version'] : '0';
+	$providerName = !empty($packageData['provider']) ? $packageData['provider'] : null;
+
+	// Already installed and new enough?
+	$installed = $modx->getObject('transport.modTransportPackage', [
+		'package_name' => $packageName,
+		'installed:IS NOT' => null,
+	]);
+	if ($installed) {
+		$installed->parseSignature();
+		if ($installed->compareVersion($minimumVersion, '<=')) {
+			return ['success' => 1, 'message' => $message('already_installed', ['package' => $packageName])];
+		}
 	}
 
 	$provider = null;
@@ -79,8 +107,16 @@ $installPackage = function ($packageName, $providerName = null) use ($modx, $mes
 	catch (Exception $e) {
 		$result = null;
 	}
-	// find() normally returns [total, rows], but some versions return just rows or a string on error.
-	$rows = (is_array($result) && isset($result[1]) && is_array($result[1])) ? $result[1] : [];
+	// find() normally returns [total, rows], but some versions return rows only.
+	$rows = [];
+	if (is_array($result)) {
+		if (isset($result[1]) && is_array($result[1])) {
+			$rows = $result[1];
+		}
+		elseif (isset($result[0]) && is_array($result[0]) && isset($result[0]['name'])) {
+			$rows = $result;
+		}
+	}
 	$candidates = array_values(array_filter($rows, function ($item) use ($packageName) {
 		return isset($item['name']) && strtolower($item['name']) === strtolower($packageName);
 	}));
@@ -91,15 +127,14 @@ $installPackage = function ($packageName, $providerName = null) use ($modx, $mes
 		])];
 	}
 
-	if ($modx->version === null) {
-		$modx->getVersionData();
-	}
-	$modxVersion = isset($modx->version['full_version']) ? $modx->version['full_version'] : '0';
-
 	// Pick the newest package that supports this MODX version.
 	$installable = null;
+	$requiredVersion = '0';
 	foreach ($candidates as $candidate) {
 		$minimum = !empty($candidate['minimum_supports']) ? $candidate['minimum_supports'] : '0';
+		if (version_compare($minimum, $requiredVersion, '>')) {
+			$requiredVersion = $minimum;
+		}
 		if (version_compare($modxVersion, $minimum, '<')) {
 			continue;
 		}
@@ -107,19 +142,15 @@ $installPackage = function ($packageName, $providerName = null) use ($modx, $mes
 		if ($breaksAt !== '' && version_compare($modxVersion, $breaksAt, '>=')) {
 			continue;
 		}
-		$version = isset($candidate['version-compiled']) ? $candidate['version-compiled'] : $candidate['version'];
-		$installableVersion = $installable === null
-			? null
-			: (isset($installable['version-compiled']) ? $installable['version-compiled'] : $installable['version']);
-		if ($installable === null || version_compare($version, $installableVersion, '>')) {
+		if ($installable === null || version_compare($getVersion($candidate), $getVersion($installable), '>')) {
 			$installable = $candidate;
 		}
 	}
 	if ($installable === null) {
-		return ['success' => 0, 'message' => $message('minimum_supports', [
-			'package' => $packageName,
-			'version' => $candidates[0]['minimum_supports'],
-		])];
+		$requirement = version_compare($requiredVersion, '0', '>')
+			? $message('requirement', ['version' => $requiredVersion])
+			: '';
+		return ['success' => 0, 'message' => $message('not_compatible', ['package' => $packageName, 'requirement' => $requirement])];
 	}
 
 	$args = !empty($installable['location']) ? ['location' => $installable['location']] : [];
@@ -140,21 +171,17 @@ $installPackage = function ($packageName, $providerName = null) use ($modx, $mes
 };
 
 $success = true;
-/** @var array $options */
 switch ($options[xPDOTransport::PACKAGE_ACTION]) {
 	case xPDOTransport::ACTION_INSTALL:
 	case xPDOTransport::ACTION_UPGRADE:
-		foreach ($packages as $name => $providerName) {
+		foreach ($packages as $name => $packageData) {
 			$modx->log(modX::LOG_LEVEL_INFO, "Trying to install <b>{$name}</b>. Please wait...");
-			$response = $installPackage($name, $providerName);
+			$response = $installPackage($name, $packageData);
 			$modx->log($response['success'] ? modX::LOG_LEVEL_INFO : modX::LOG_LEVEL_ERROR, $response['message']);
 			if (empty($response['success'])) {
 				$success = false;
 			}
 		}
-		break;
-
-	case xPDOTransport::ACTION_UNINSTALL:
 		break;
 }
 

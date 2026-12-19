@@ -4,7 +4,9 @@ frontendmanager
 Author: but1head <radionov@me.com>
 --------------------
 
-A basic Extra for MODx Revolution.
+Frontend management panel for MODX Revolution.
+
+Requirements: MODX Revolution >= 2.7 < 3, PHP >= 7.4, pdoTools.
 
 Feel free to suggest ideas/improvements/bugs on GitHub:
-http://github.com/but1head/frontendmanager/issues
+https://github.com/modx-pro/frontendmanager/issues

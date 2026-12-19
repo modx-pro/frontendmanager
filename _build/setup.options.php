@@ -1,6 +1,6 @@
 <?php
 
-$exists = false;
+$exists = $modx->getObject('transport.modTransportPackage', array('package_name' => 'pdoTools', 'installed:IS NOT' => null));
 $chunks = false;
 
 $messages = array(
@@ -12,7 +12,7 @@ $messages = array(
 							<a href="#" onclick="Ext.get(\'formCheckboxes\').select(\'input\').each(function(v) {v.dom.checked = false;});">снять со всех</a>
 					</small>'
 	),
-	'default' => array(
+	'en' => array(
 		'dependency' => 'The <b>pdoTools</b> dependency is required.<br/>It will be automatically downloaded and installed.',
 		'chunks' => 'Select chunks, which need to <b>overwrite</b>:<br/>
 					<small>
@@ -23,28 +23,19 @@ $messages = array(
 );
 
 $language = $modx->getOption('manager_language');
-$messages = isset($messages[$language]) ? $messages[$language] : $messages['default'];
+$messages = isset($messages[$language]) ? $messages[$language] : $messages['en'];
 
-switch ($options[xPDOTransport::PACKAGE_ACTION]) {
-	case xPDOTransport::ACTION_INSTALL:
-	case xPDOTransport::ACTION_UPGRADE:
-		$exists = $modx->getObject('transport.modTransportPackage', array('package_name' => 'pdoTools'));
-		if ($options[xPDOTransport::PACKAGE_ACTION] == xPDOTransport::ACTION_UPGRADE && !empty($options['attributes']['chunks'])) {
-			$chunks = '<ul id="formCheckboxes" style="height:200px;overflow:auto;">';
-			foreach ($options['attributes']['chunks'] as $k => $v) {
-				$chunks .= '
+if ($options[xPDOTransport::PACKAGE_ACTION] == xPDOTransport::ACTION_UPGRADE && !empty($options['attributes']['chunks'])) {
+	$chunks = '<ul id="formCheckboxes" style="height:200px;overflow:auto;">';
+	foreach ($options['attributes']['chunks'] as $k => $v) {
+		$chunks .= '
 				<li>
 					<label>
 						<input type="checkbox" name="update_chunks[]" value="' . $k . '"> ' . $k . '
 					</label>
 				</li>';
-			}
-			$chunks .= '</ul>';
-		}
-		break;
-
-	case xPDOTransport::ACTION_UNINSTALL:
-		break;
+	}
+	$chunks .= '</ul>';
 }
 
 $output = '';

@@ -139,7 +139,7 @@ class FrontendManagerPackage
                 'name' => $name,
                 'category' => 0,
                 'description' => @$data['description'],
-                'plugincode' => $this::_getContent($this->config['core'] . 'elements/plugins/plugin.' . $data['file'] . '.php'),
+                'plugincode' => self::getContent($this->config['core'] . 'elements/plugins/plugin.' . $data['file'] . '.php'),
                 'static' => !empty($this->config['static']['plugins']),
                 'source' => 1,
                 'static_file' => 'core/components/' . $this->config['name_lower'] . '/elements/plugins/plugin.' . $data['file'] . '.php',
@@ -185,7 +185,7 @@ class FrontendManagerPackage
         ];
         $objects = [];
         foreach ($chunks as $name => $data) {
-            $content = $this::_getContent($this->config['core'] . 'elements/chunks/chunk.' . $data['file'] . '.tpl');
+            $content = self::getContent($this->config['core'] . 'elements/chunks/chunk.' . $data['file'] . '.tpl');
             /** @var modChunk $chunk */
             $chunk = $this->modx->newObject('modChunk');
             $chunk->fromArray(array_merge([
@@ -206,11 +206,28 @@ class FrontendManagerPackage
 
 
     /**
+     * Calls $callback for every non-hidden file of $dir.
+     *
+     * @param string $dir
+     * @param callable $callback
+     */
+    protected function eachFile($dir, callable $callback)
+    {
+        foreach (scandir($dir) as $file) {
+            if (in_array($file[0], ['_', '.'])) {
+                continue;
+            }
+            $callback($file);
+        }
+    }
+
+
+    /**
      * @param string $filename
      *
      * @return string
      */
-    public static function _getContent($filename)
+    protected static function getContent($filename)
     {
         if (file_exists($filename)) {
             $file = trim(file_get_contents($filename));
@@ -305,16 +322,12 @@ class FrontendManagerPackage
     public function process()
     {
         // Add elements: every file of _build/elements calls the method with its name.
-        $elements = scandir($this->config['elements']);
-        foreach ($elements as $element) {
-            if (in_array($element[0], ['_', '.'])) {
-                continue;
-            }
+        $this->eachFile($this->config['elements'], function ($element) {
             $name = preg_replace('#\.php$#', '', $element);
             if (method_exists($this, $name)) {
                 $this->{$name}();
             }
-        }
+        });
 
         // Create main vehicle
         /** @var modTransportVehicle $vehicle */
@@ -331,21 +344,21 @@ class FrontendManagerPackage
         ]);
 
         // Add resolvers into vehicle
-        $resolvers = scandir($this->config['resolvers']);
-        foreach ($resolvers as $resolver) {
-            if (in_array($resolver[0], ['_', '.'])) {
-                continue;
-            }
+        $this->eachFile($this->config['resolvers'], function ($resolver) use ($vehicle) {
             if ($vehicle->resolve('php', ['source' => $this->config['resolvers'] . $resolver])) {
                 $this->modx->log(modX::LOG_LEVEL_INFO, 'Added resolver ' . preg_replace('#\.php$#', '', $resolver));
             }
-        }
+        });
         $this->builder->putVehicle($vehicle);
 
         $this->builder->setPackageAttributes([
             'changelog' => file_get_contents($this->config['core'] . 'docs/changelog.txt'),
             'license' => file_get_contents($this->config['core'] . 'docs/license.txt'),
             'readme' => file_get_contents($this->config['core'] . 'docs/readme.txt'),
+            'requires' => [
+                'php' => '>=7.4',
+                'modx' => '>=2.7',
+            ],
             'chunks' => $this->chunks_content,
             'setup-options' => [
                 'source' => $this->config['build'] . 'setup.options.php',
