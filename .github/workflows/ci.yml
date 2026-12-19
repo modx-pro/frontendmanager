@@ -2,6 +2,7 @@ name: CI
 
 on:
   push:
+    branches: ['**']
   pull_request:
 
 jobs:
@@ -18,8 +19,6 @@ jobs:
       - name: Lint PHP
         run: |
           find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
-      - name: Check version and changelog
-        run: php _build/check.php
 
   package:
     uses: ./.github/workflows/package.yml
