@@ -12,6 +12,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - Описание настроек `frontendmanager_ignore_resources` и `frontendmanager_ignore_templates` и пример открытия ссылок в iframe панели в README (#28).
 - CI (GitHub Actions): `php -l` на PHP 7.4 и 8.1 и сверка версии пакета с changelog (#51).
 - CI: сборка transport и установка на MODX 2.8.8 со smoke-проверкой (#65).
+- Тесты: PHPUnit для `frontendManager` и логики changelog, unit-тесты JS на `node:test` (#67).
 - Workflow релиза: сборка по тегу и transport.zip в GitHub Release, переиспользуемый package.yml (#66).
 
 ### Changed
