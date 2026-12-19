@@ -142,6 +142,32 @@ body.fm-hide .fm-panel a.fm-mode {
 	z-index: var(--fm-index);
 }
 
+/* Opt-in: reveal the hidden panel on hover or focus (frontendmanager_frontend_hover). */
+body.fm-hover.fm-hide .fm-panel {
+	transition: background-color .3s;
+}
+
+body.fm-hover.fm-hide .fm-panel a {
+	transition: opacity .3s, background-color .3s;
+}
+
+body.fm-hover.fm-hide .fm-panel:hover,
+body.fm-hover.fm-hide .fm-panel:focus-within {
+	background-color: var(--fm-color-primary);
+	pointer-events: auto;
+}
+
+body.fm-hover.fm-hide .fm-panel:hover a,
+body.fm-hover.fm-hide .fm-panel:focus-within a {
+	opacity: 1;
+	pointer-events: all;
+}
+
+body.fm-hover.fm-hide .fm-panel:hover .fm-row,
+body.fm-hover.fm-hide .fm-panel:focus-within .fm-row {
+	overflow-x: auto;
+}
+
 /* Modal */
 .fm-modal {
 	position: fixed;

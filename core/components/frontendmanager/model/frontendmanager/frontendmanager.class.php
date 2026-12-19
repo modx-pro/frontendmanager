@@ -21,6 +21,7 @@ class frontendManager {
 			'connectorUrl' => $connectorUrl,
 			'position' => $this->modx->getOption('frontendmanager_frontend_position', null, 'top'),
 			'offset' => (bool)$this->modx->getOption('frontendmanager_frontend_offset', null, false),
+			'hover' => (bool)$this->modx->getOption('frontendmanager_frontend_hover', null, false),
 			'corePath' => $corePath,
 			'modelPath' => $corePath . 'model/',
 			'chunksPath' => $corePath . 'elements/chunks/',
@@ -52,6 +53,7 @@ class frontendManager {
 			'cssUrl' => $this->config['cssUrl'],
 			'position' => $this->config['position'],
 			'offset' => $this->config['offset'],
+			'hover' => $this->config['hover'],
 			'auth' => $this->modx->user->getUserToken('mgr'),
 			'modal' => [
 				'textModalLoad' => $this->modx->lexicon('frontendmanager_text_modal_load')

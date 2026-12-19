@@ -9,6 +9,8 @@ $_lang['setting_frontendmanager_frontend_position'] = 'Размещение па
 $_lang['setting_frontendmanager_frontend_position_desc'] = 'top или bottom';
 $_lang['setting_frontendmanager_frontend_offset'] = 'Учитывать высоту панели';
 $_lang['setting_frontendmanager_frontend_offset_desc'] = 'Сдвигать страницу на высоту панели, чтобы она не перекрывала контент. Для позиции bottom добавляется отступ снизу. По умолчанию выключено. После изменения настройки очистите кэш.';
+$_lang['setting_frontendmanager_frontend_hover'] = 'Раскрывать панель при наведении';
+$_lang['setting_frontendmanager_frontend_hover_desc'] = 'Показывать меню скрытой панели при наведении или фокусе. По умолчанию выключено. После изменения настройки очистите кэш.';
 
 $_lang['area_frontendmanager_manager'] = 'Manager';
 $_lang['setting_frontendmanager_contenttypes'] = 'Типы содержимого';
