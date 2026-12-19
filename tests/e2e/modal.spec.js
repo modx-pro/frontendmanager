@@ -14,6 +14,10 @@ test('the modal is a labelled dialog and keeps the focus', async ({ page }) => {
   await expect(modal).toHaveAttribute('role', 'dialog');
   await expect(modal).toHaveAttribute('aria-modal', 'true');
   await expect(modal).toHaveAttribute('aria-label', /.+/);
+  expect(await modal.getAttribute('aria-label')).toBe(await modal.locator('iframe').getAttribute('title'));
+
+  // The page behind the dialog is inert while it is open.
+  expect(await page.evaluate(() => document.querySelector('.fm-panel').inert)).toBe(true);
 
   const close = modal.locator('.fm-btn-close');
   await expect(close).toBeFocused();
@@ -28,4 +32,5 @@ test('the modal is a labelled dialog and keeps the focus', async ({ page }) => {
   await page.keyboard.press('Escape');
   await expect(page.locator('#fm-modal')).toHaveCount(0);
   await expect(opener).toBeFocused();
+  expect(await page.evaluate(() => document.querySelector('.fm-panel').inert)).toBe(false);
 });
