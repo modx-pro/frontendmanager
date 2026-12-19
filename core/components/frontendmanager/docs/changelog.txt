@@ -13,6 +13,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - CI (GitHub Actions): `php -l` на PHP 7.4 и 8.1 и сверка версии пакета с changelog (#51).
 - CI: сборка transport и установка на MODX 2.8.8 со smoke-проверкой (#65).
 - Тесты: PHPUnit для `frontendManager` и логики changelog, unit-тесты JS на `node:test` (#67).
+- E2E smoke на Playwright: панель, iframe, Escape и очистка кэша на реальном MODX-стенде, запуск в CI (#68).
 - Workflow релиза: сборка по тегу и transport.zip в GitHub Release, переиспользуемый package.yml (#66).
 
 ### Changed

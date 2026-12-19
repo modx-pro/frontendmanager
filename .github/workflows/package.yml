@@ -80,6 +80,24 @@ jobs:
         run: MODX_CORE_PATH="$MODX_ROOT/core/" php _build/build.php
       - name: Smoke check
         run: php _build/ci/smoke.php
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install the browser
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Start the MODX server
+        run: |
+          php -S 127.0.0.1:8080 -t "$MODX_ROOT" > "$RUNNER_TEMP/modx-server.log" 2>&1 &
+          for i in $(seq 1 30); do
+            curl -fsS -o /dev/null http://127.0.0.1:8080/ && break
+            sleep 1
+          done
+      - name: Run the E2E tests
+        env:
+          FM_E2E_BASE_URL: http://127.0.0.1:8080
+        run: npx playwright test
       - name: Upload the package
         uses: actions/upload-artifact@v4
         with:
