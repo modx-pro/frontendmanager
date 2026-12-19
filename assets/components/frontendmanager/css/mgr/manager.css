@@ -16,4 +16,7 @@ label[for="modx-resource-template"] + div,
 
 
 #modx-action-buttons {top: 0;}
-#modx-content {width:100% !important;}
+#modx-content {
+	left: 0 !important;
+	width: 100% !important;
+}

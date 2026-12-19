@@ -10,6 +10,10 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - Системная настройка `frontendmanager_frontend_offset`: сдвиг страницы на высоту панели FM (по умолчанию выключена).
 - Системная настройка `frontendmanager_frontend_hover`: раскрытие скрытой панели FM при наведении или фокусе (по умолчанию выключена).
 
+### Fixed
+
+- Сдвиг контента админки вправо в MODX 3: правило `#modx-content` объединено в одно, добавлен `left: 0`.
+
 ## [2.0.0-pl] - 2023-09-13
 
 ### Added
