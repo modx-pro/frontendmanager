@@ -151,21 +151,19 @@ body.fm-hover.fm-hide .fm-panel a {
 	transition: opacity .3s, background-color .3s;
 }
 
-body.fm-hover.fm-hide .fm-panel:hover,
-body.fm-hover.fm-hide .fm-panel:focus-within {
+body.fm-hover.fm-hide .fm-panel.fm-reveal {
 	background-color: var(--fm-color-primary);
 	pointer-events: auto;
 }
 
-body.fm-hover.fm-hide .fm-panel:hover a,
-body.fm-hover.fm-hide .fm-panel:focus-within a {
+body.fm-hover.fm-hide .fm-panel.fm-reveal a {
 	opacity: 1;
 	pointer-events: all;
 }
 
-body.fm-hover.fm-hide .fm-panel:hover .fm-row,
-body.fm-hover.fm-hide .fm-panel:focus-within .fm-row {
+body.fm-hover.fm-hide .fm-panel.fm-reveal .fm-row {
 	overflow-x: auto;
+	pointer-events: auto;
 }
 
 /* Modal */

@@ -19,9 +19,6 @@ const frontendManager = {
 		this.panel = document.querySelector(this.config.panel);
 
 		document.body.classList.add('fm', `fm-pos-${frontendManagerConfig.position}`);
-		if (frontendManagerConfig.hover) {
-			document.body.classList.add('fm-hover');
-		}
 		this.getCookie(cookieKey) && document.body.classList.add(cookieKey);
 
 		this.panel.querySelectorAll(':scope a[data-action="iframe"]')
@@ -43,6 +40,11 @@ const frontendManager = {
 		this.createModal();
 		this.panel.classList.add('fm-panel--show');
 
+		if (frontendManagerConfig.hover) {
+			document.body.classList.add('fm-hover');
+			this.initHoverReveal();
+		}
+
 		if (frontendManagerConfig.offset) {
 			document.body.classList.add('fm-offset');
 			this.updatePanelHeight();
@@ -57,6 +59,20 @@ const frontendManager = {
 	updatePanelHeight() {
 		const height = this.panel.getBoundingClientRect().height;
 		document.documentElement.style.setProperty('--fm-panel-height', `${height}px`);
+	},
+	initHoverReveal() {
+		const mode = this.panel.querySelector('.fm-mode');
+		const row = this.panel.querySelector('.fm-row');
+		if (!mode || !row) return;
+
+		const reveal = (state) => this.panel.classList.toggle('fm-reveal', state);
+
+		mode.addEventListener('mouseenter', () => reveal(true));
+		this.panel.addEventListener('mouseleave', () => reveal(false));
+		row.addEventListener('focusin', () => reveal(true));
+		row.addEventListener('focusout', () => {
+			requestAnimationFrame(() => reveal(row.contains(document.activeElement)));
+		});
 	},
 	createModal() {
 		const { className, id: modalId } = this.config.modal;
