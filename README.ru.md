@@ -37,7 +37,8 @@
 
 | Настройка | Описание | По умолчанию |
 | --- | --- | --- |
-| `frontendmanager_frontend_position` | Позиция панели: `top` или `bottom`. | `top` |
+| `frontendmanager_frontend_position` | Позиция панели: `top` или `bottom` (остальные значения заменяются на `top`). | `top` |
+| `frontendmanager_frontend_index` | Z-index панели. | `1040` |
 | `frontendmanager_frontend_offset` | Сдвигать страницу на высоту панели, чтобы она не перекрывала контент. Для позиции `bottom` отступ добавляется снизу. | Выключено |
 | `frontendmanager_frontend_hover` | Раскрывать скрытую панель при наведении на кнопку режима или фокусе в меню. | Выключено |
 | `frontendmanager_contenttypes` | Типы содержимого для вывода панели, через запятую. | `1` |

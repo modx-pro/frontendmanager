@@ -1,5 +1,7 @@
 <?php
 class frontendManager {
+	const DEFAULT_INDEX = 1040;
+
 	/** @var modX $modx */
 	public $modx;
 	/** @var array $config */
@@ -24,7 +26,7 @@ class frontendManager {
 			'cssUrl' => $assetsUrl . 'css/',
 			'jsUrl' => $assetsUrl . 'js/',
 			'position' => self::normalizePosition($this->modx->getOption('frontendmanager_frontend_position', null, 'top')),
-			'index' => self::normalizeIndex($this->modx->getOption('frontendmanager_frontend_index', null, 1040)),
+			'index' => self::normalizeIndex($this->modx->getOption('frontendmanager_frontend_index', null, self::DEFAULT_INDEX)),
 			'offset' => (bool)$this->modx->getOption('frontendmanager_frontend_offset', null, false),
 			'hover' => (bool)$this->modx->getOption('frontendmanager_frontend_hover', null, false),
 			'corePath' => $corePath,
@@ -84,7 +86,7 @@ class frontendManager {
 		$cssFile = 'css/web/' . $this->modx->getOption('frontendmanager_frontend_css', NULL, 'frontend.css');
 		$jsFile = 'js/web/' . $this->modx->getOption('frontendmanager_frontend_js', NULL, 'frontend.js');
 		$assets[] = '<link rel="stylesheet" href="' . $this->getAssetUrl($cssFile) . '" type="text/css">';
-		$assets[] = '<style>:root { --fm-index: ' . $this->config['index'] . '; }</style>';
+		$assets[] = '<style>:root { --fm-index: ' . self::normalizeIndex($this->config['index']) . '; }</style>';
 		$assets[] = '<script defer>frontendManagerConfig=' . $this->modx->toJSON($config_js) . ';</script>';
 		$assets[] = '<script src="' . $this->getAssetUrl($jsFile) . '" defer></script>';
 
@@ -125,7 +127,7 @@ class frontendManager {
 	public static function normalizeIndex($index) {
 		$index = (int)$index;
 
-		return $index > 0 ? $index : 1040;
+		return $index > 0 ? $index : self::DEFAULT_INDEX;
 	}
 
 	/**

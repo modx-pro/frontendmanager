@@ -33,7 +33,7 @@ return [
     ],
     'frontendmanager_frontend_index' => [
         'xtype' => 'numberfield',
-        'value' => 1040,
+        'value' => '1040',
         'area' => 'frontendmanager_frontend',
     ],
     'frontendmanager_contenttypes' => [

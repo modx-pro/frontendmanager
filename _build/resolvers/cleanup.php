@@ -9,6 +9,11 @@ if (!($transport instanceof xPDOTransport) || !$transport->xpdo) {
 $modx = $transport->xpdo;
 
 // The file resolver does not delete files that are no longer in the package.
+$file = MODX_ASSETS_PATH . 'components/frontendmanager/css/fonts/flaticon.html';
+if (is_file($file) && !@unlink($file)) {
+	$modx->log(modX::LOG_LEVEL_WARN, '[frontendManager] Could not remove the obsolete font demo at ' . $file);
+}
+
 $path = MODX_ASSETS_PATH . 'components/frontendmanager/vendor/contenttools';
 if (is_dir($path)) {
 	$manager = $modx->getCacheManager();
