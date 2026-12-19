@@ -92,6 +92,7 @@ const frontendManager = {
 		this.closeButton.classList.add(className.closeButton);
 
 		this.iframe = document.createElement('iframe');
+		this.iframe.title = frontendManagerConfig.modal.textModalTitle;
 		this.iframeWrapper = document.createElement('div');
 		this.iframeWrapper.classList.add(className.iframeWrapper);
 		this.iframeWrapper.append(this.iframe);
@@ -105,6 +106,12 @@ const frontendManager = {
 			}
 
 			this.close();
+		});
+
+		document.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape' && document.body.contains(this.modal)) {
+				this.close();
+			}
 		});
 	},
 	clearCache() {

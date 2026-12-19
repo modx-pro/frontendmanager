@@ -38,3 +38,5 @@ $_lang['frontendmanager_btn_log'] = 'Error log';
 $_lang['frontendmanager_btn_cache'] = 'Clear cache';
 
 $_lang['frontendmanager_text_modal_load'] = 'Loading...';
+$_lang['frontendmanager_text_modal_title'] = 'MODX manager';
+$_lang['frontendmanager_btn_manager'] = 'MODX manager';

@@ -38,3 +38,5 @@ $_lang['frontendmanager_btn_log'] = 'Журнал ошибок';
 $_lang['frontendmanager_btn_cache'] = 'Очистить кэш';
 
 $_lang['frontendmanager_text_modal_load'] = 'Загрузка...';
+$_lang['frontendmanager_text_modal_title'] = 'Админка MODX';
+$_lang['frontendmanager_btn_manager'] = 'Админка MODX';
