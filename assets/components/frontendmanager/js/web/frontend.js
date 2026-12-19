@@ -89,9 +89,13 @@ const frontendManager = {
 		this.modal = document.createElement('div');
 		this.modal.id = modalId;
 		this.modal.classList.add(className.general);
+		this.modal.setAttribute('role', 'dialog');
+		this.modal.setAttribute('aria-modal', 'true');
+		this.modal.setAttribute('aria-label', frontendManagerConfig.modal.textModalTitle);
 
 		this.closeButton = document.createElement('button');
 		this.closeButton.classList.add(className.closeButton);
+		this.closeButton.setAttribute('aria-label', frontendManagerConfig.modal.textModalClose);
 
 		this.iframe = document.createElement('iframe');
 		this.iframe.title = frontendManagerConfig.modal.textModalTitle;
@@ -111,8 +115,31 @@ const frontendManager = {
 		});
 
 		document.addEventListener('keydown', (e) => {
-			if (e.key === 'Escape' && document.body.contains(this.modal)) {
+			if (!document.body.contains(this.modal)) {
+				return;
+			}
+			if (e.key === 'Escape') {
 				this.close();
+				return;
+			}
+			if (e.key !== 'Tab') {
+				return;
+			}
+
+			const focusable = [...this.modal.querySelectorAll('button, iframe, a[href], [tabindex]:not([tabindex="-1"])')]
+				.filter((el) => !el.disabled);
+			if (!focusable.length) {
+				return;
+			}
+			const first = focusable[0];
+			const last = focusable[focusable.length - 1];
+			if (e.shiftKey && document.activeElement === first) {
+				e.preventDefault();
+				last.focus();
+			}
+			else if (!e.shiftKey && document.activeElement === last) {
+				e.preventDefault();
+				first.focus();
 			}
 		});
 	},
@@ -139,21 +166,22 @@ const frontendManager = {
 		const scrollPadding = window.innerWidth - document.documentElement.clientWidth;
 
 		this.previousFocus = document.activeElement;
-		this.iframe.src = url + '&frame=1';
 		this.iframe.addEventListener('load', () => {
 			try {
 				this.iframe.contentDocument.addEventListener('keydown', (e) => {
 					if (e.key === 'Escape') {
 						this.close();
 					}
-				});
+				}, true);
 			}
 			catch {
 				// Cross-origin iframe: the Escape handler stays on the parent document.
 			}
 		});
+		this.iframe.src = url + '&frame=1';
 		document.body.style.overflow = 'hidden';
 		document.body.append(this.modal);
+		this.closeButton.focus();
 
 		if(scrollPadding) {
 			document.body.style.paddingRight = `${scrollPadding}px`;

@@ -69,6 +69,7 @@ class frontendManager {
 			'modal' => [
 				'textModalLoad' => $this->modx->lexicon('frontendmanager_text_modal_load'),
 				'textModalTitle' => $this->modx->lexicon('frontendmanager_manager_title'),
+				'textModalClose' => $this->modx->lexicon('frontendmanager_text_modal_close'),
 			],
 		);
 

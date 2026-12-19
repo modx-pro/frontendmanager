@@ -39,3 +39,4 @@ $_lang['frontendmanager_btn_cache'] = 'Clear cache';
 
 $_lang['frontendmanager_text_modal_load'] = 'Loading...';
 $_lang['frontendmanager_manager_title'] = 'MODX manager';
+$_lang['frontendmanager_text_modal_close'] = 'Close';
