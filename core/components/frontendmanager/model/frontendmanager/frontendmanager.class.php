@@ -88,61 +88,15 @@ class frontendManager {
 		// The panel chunk is written in Fenom syntax: do not depend on pdotools_fenom_default.
 		$this->pdoTools->config['useFenom'] = true;
 
-		$managerUrl = $this->modx->getOption('manager_url', null, MODX_MANAGER_URL);
-		$resourceId = $this->modx->resource ? $this->modx->resource->get('id') : 0;
-		$items = [
-			[
-				'url' => $managerUrl . '?a=resource/update&id=' . $resourceId,
-				'icon' => 'edit',
-				'label' => 'frontendmanager_btn_edit',
-				'action' => 'iframe',
-			],
-			[
-				'url' => $managerUrl . '?a=security/user',
-				'icon' => 'user',
-				'label' => 'frontendmanager_btn_users',
-				'action' => 'iframe',
-			],
-		];
 		$ordersUrl = $this->getOrdersUrl();
-		if ($ordersUrl !== '') {
-			$items[] = [
-				'url' => $ordersUrl,
-				'icon' => 'ms2',
-				'label' => 'frontendmanager_btn_ms2',
-				'action' => 'iframe',
-			];
-		}
-		$items[] = [
-			'url' => $managerUrl . '?id=0&a=context/update&key=' . $this->modx->context->key,
-			'icon' => 'context',
-			'label' => 'frontendmanager_btn_context',
-			'action' => 'iframe',
-		];
-		$items[] = [
-			'url' => $managerUrl . '?a=system/settings',
-			'icon' => 'settings',
-			'label' => 'frontendmanager_btn_settings',
-			'action' => 'iframe',
-		];
-		$items[] = [
-			'url' => $managerUrl . '?a=system/event',
-			'icon' => 'log',
-			'label' => 'frontendmanager_btn_log',
-			'action' => 'iframe',
-		];
-		if ($this->modx->hasPermission('empty_cache')) {
-			$items[] = [
-				'url' => '#',
-				'icon' => 'cache',
-				'label' => 'frontendmanager_btn_cache',
-				'action' => 'cache',
-			];
-		}
-
 		$chunk_fm = $this->pdoTools->getChunk(
 			$this->modx->getOption('frontendmanager_frontend_tpl', NULL, 'tpl.frontendmanager.panel'),
-			['items' => $items]
+			[
+				'items' => $this->getPanelItems($ordersUrl),
+				// Kept for custom chunks written for earlier versions.
+				'orders_url' => $ordersUrl,
+				'can_clear_cache' => $this->modx->hasPermission('empty_cache'),
+			]
 		);
 
 		$assets = join(PHP_EOL, $assets);
@@ -209,5 +163,47 @@ class frontendManager {
 		}
 
 		return '';
+	}
+
+	/**
+	 * One link of the panel menu.
+	 * @param string $url
+	 * @param string $icon
+	 * @param string $label
+	 * @param string $action
+	 * @return array
+	 */
+	protected function panelItem($url, $icon, $label, $action = 'iframe') {
+		return [
+			'url' => $url,
+			'icon' => $icon,
+			'label' => $label,
+			'action' => $action,
+		];
+	}
+
+	/**
+	 * Links of the panel menu.
+	 * @param string $ordersUrl
+	 * @return array
+	 */
+	protected function getPanelItems($ordersUrl = '') {
+		$managerUrl = $this->modx->getOption('manager_url', null, MODX_MANAGER_URL);
+		$resourceId = $this->modx->resource ? $this->modx->resource->get('id') : '';
+		$items = [
+			$this->panelItem($managerUrl . '?a=resource/update&id=' . $resourceId, 'edit', 'frontendmanager_btn_edit'),
+			$this->panelItem($managerUrl . '?a=security/user', 'user', 'frontendmanager_btn_users'),
+		];
+		if ($ordersUrl !== '') {
+			$items[] = $this->panelItem($ordersUrl, 'ms2', 'frontendmanager_btn_ms2');
+		}
+		$items[] = $this->panelItem($managerUrl . '?id=0&a=context/update&key=' . $this->modx->context->key, 'context', 'frontendmanager_btn_context');
+		$items[] = $this->panelItem($managerUrl . '?a=system/settings', 'settings', 'frontendmanager_btn_settings');
+		$items[] = $this->panelItem($managerUrl . '?a=system/event', 'log', 'frontendmanager_btn_log');
+		if ($this->modx->hasPermission('empty_cache')) {
+			$items[] = $this->panelItem('#', 'cache', 'frontendmanager_btn_cache', 'cache');
+		}
+
+		return $items;
 	}
 }
