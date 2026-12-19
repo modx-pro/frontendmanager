@@ -3,6 +3,8 @@
  * Checks that the package version, the changelog and the release tag agree.
  * Run in CI and before a release: php _build/check.php
  */
+require __DIR__ . '/lib/ChangelogCheck.php';
+
 $config = require __DIR__ . '/config.inc.php';
 $version = $config['version'] . (!empty($config['release']) ? '-' . $config['release'] : '');
 
@@ -12,43 +14,15 @@ if (!is_file($file)) {
     exit(1);
 }
 
-// Split the changelog into version sections, ignoring headings inside code blocks.
-$sections = [];
-$current = null;
-$inCode = false;
-foreach (file($file, FILE_IGNORE_NEW_LINES) as $line) {
-    if (preg_match('/^```/', $line)) {
-        $inCode = !$inCode;
-    }
-    if (!$inCode && preg_match('/^## \[([^\]]+)\]/', $line, $matches)) {
-        $current = $matches[1];
-        $sections[$current] = [];
-        continue;
-    }
-    if ($current !== null) {
-        $sections[$current][] = $line;
-    }
+try {
+    $result = ChangelogCheck::check(file_get_contents($file), $version);
 }
-
-if (!isset($sections['Unreleased'])) {
-    fwrite(STDERR, "The changelog has no [Unreleased] section.\n");
+catch (RuntimeException $e) {
+    fwrite(STDERR, $e->getMessage() . "\n");
     exit(1);
 }
 
-$latest = null;
-foreach (array_keys($sections) as $name) {
-    if ($name !== 'Unreleased') {
-        $latest = $name;
-        break;
-    }
-}
-
-if ($latest !== $version) {
-    fwrite(STDERR, "Changelog version [{$latest}] does not match the package version {$version} in _build/config.inc.php\n");
-    exit(1);
-}
-
-if (trim(implode("\n", $sections['Unreleased'])) !== '') {
+if ($result['pending']) {
     echo "Note: [Unreleased] has pending changes, bump the version before releasing.\n";
 }
 
@@ -56,8 +30,8 @@ if (trim(implode("\n", $sections['Unreleased'])) !== '') {
 $ref = getenv('GITHUB_REF') ?: '';
 if (strpos($ref, 'refs/tags/') === 0) {
     $tag = ltrim(substr($ref, strlen('refs/tags/')), 'v');
-    if ($tag !== $latest) {
-        fwrite(STDERR, "Tag {$tag} does not match the changelog version [{$latest}]\n");
+    if ($tag !== $result['latest']) {
+        fwrite(STDERR, "Tag {$tag} does not match the changelog version [{$result['latest']}]\n");
         exit(1);
     }
 }
