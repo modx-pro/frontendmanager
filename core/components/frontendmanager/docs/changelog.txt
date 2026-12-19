@@ -7,6 +7,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### Added
 
+- Событие `OnFrontendManagerPanelItems` для добавления своих пунктов в панель FM: плагин возвращает массив элементов с ключами `url`, `icon`, `label`, `action` (#74).
 - Системная настройка `frontendmanager_frontend_offset`: сдвиг страницы на высоту панели FM (по умолчанию выключена).
 - Системная настройка `frontendmanager_frontend_hover`: раскрытие скрытой панели FM при наведении или фокусе (по умолчанию выключена).
 - Описание настроек `frontendmanager_ignore_resources` и `frontendmanager_ignore_templates` и пример открытия ссылок в iframe панели в README (#28).
