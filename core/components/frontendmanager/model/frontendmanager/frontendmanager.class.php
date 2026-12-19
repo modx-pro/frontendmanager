@@ -40,6 +40,7 @@ class frontendManager {
 
 
 	public function initialize($ctx = 'web', $scriptProperties = array()){
+
 		$this->config = array_merge($this->config, $scriptProperties);
 		if (!empty($this->initialized[$ctx])) {
 			return true;
@@ -82,18 +83,25 @@ class frontendManager {
 	 * The orders page URL: the system setting or the manager page of the installed shop.
 	 * @return string
 	 */
-	public function getOrdersUrl() {
+	protected function getOrdersUrl() {
 		$url = trim((string)$this->modx->getOption('frontendmanager_orders_url', null, ''));
 		if ($url !== '') {
 			return $url;
 		}
 
+		$version = $this->modx->getVersionData();
+		$fullVersion = isset($version['full_version']) ? $version['full_version'] : '0';
+		// MiniShop2 does not work on MODX 3, MiniShop3 is the shop there.
+		$namespaces = version_compare($fullVersion, '3.0', '>=')
+			? ['minishop3']
+			: ['minishop2'];
 		$managerUrl = $this->modx->getOption('manager_url', null, MODX_MANAGER_URL);
-		if ($this->modx->getObject('modNamespace', ['name' => 'minishop3'])) {
-			return $managerUrl . '?a=mgr/orders&namespace=minishop3';
-		}
-		if ($this->modx->getObject('modNamespace', ['name' => 'minishop2'])) {
-			return $managerUrl . '?a=mgr/orders&namespace=minishop2';
+
+		foreach ($namespaces as $namespace) {
+			if ($this->modx->getObject('modNamespace', ['name' => $namespace])
+				&& is_dir(MODX_CORE_PATH . 'components/' . $namespace)) {
+				return $managerUrl . '?a=mgr/orders&namespace=' . $namespace;
+			}
 		}
 
 		return '';

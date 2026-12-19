@@ -13,7 +13,7 @@ The component loads the manager frame and injects a bit of CSS to hide the unnec
 
 - Edit the current page
 - Users
-- Orders (MiniShop2)
+- Orders (MiniShop2 / MiniShop3)
 - Context settings
 - System settings
 - Error log
