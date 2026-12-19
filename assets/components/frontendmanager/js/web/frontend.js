@@ -27,6 +27,12 @@ const frontendManager = {
 				this.open(i.getAttribute('href'));
 			}));
 
+		this.panel.querySelectorAll(':scope a[data-action="cache"]')
+			.forEach((i) => i.addEventListener('click', (e) => {
+				e.preventDefault();
+				this.clearCache();
+			}));
+
 		document.querySelectorAll(`.${className.modeButton}`)
 			.forEach((i) => i.addEventListener('click', (e) => {
 				e.preventDefault();
@@ -99,6 +105,24 @@ const frontendManager = {
 
 			this.close();
 		});
+	},
+	clearCache() {
+		const body = 'action=system/clearcache&HTTP_MODAUTH=' + encodeURIComponent(frontendManagerConfig.auth);
+
+		fetch(frontendManagerConfig.connectorUrl, {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+			body,
+			credentials: 'same-origin',
+		})
+			.then((response) => response.json())
+			.then((data) => {
+				if (!data.success) {
+					throw new Error(data.message || 'Clear cache failed');
+				}
+				window.location.reload();
+			})
+			.catch((error) => window.alert(error.message));
 	},
 	open(url) {
 		const scrollPadding = window.innerWidth - document.documentElement.clientWidth;

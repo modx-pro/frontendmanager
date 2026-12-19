@@ -69,7 +69,7 @@ The iframe can open not only the links of the FrontendManager panel but any mana
 
 ## Requirements
 
-- **MODX Revolution**: >= 2.7 < 3
+- **MODX Revolution**: >= 2.7 (2.x and 3.x)
 - **PHP**: >= 7.4
 - **pdoTools**: required dependency (installed automatically)
 

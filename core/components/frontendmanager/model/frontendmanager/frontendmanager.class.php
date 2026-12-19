@@ -55,6 +55,7 @@ class frontendManager {
 			'offset' => $this->config['offset'],
 			'hover' => $this->config['hover'],
 			'auth' => $this->modx->user->getUserToken('mgr'),
+			'connectorUrl' => MODX_CONNECTORS_URL . 'index.php',
 			'modal' => [
 				'textModalLoad' => $this->modx->lexicon('frontendmanager_text_modal_load')
 			],
