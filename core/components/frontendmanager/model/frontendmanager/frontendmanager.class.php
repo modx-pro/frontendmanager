@@ -12,13 +12,11 @@ class frontendManager {
 
 		$corePath = $this->modx->getOption('frontendmanager_core_path', $config, $this->modx->getOption('core_path') . 'components/frontendmanager/');
 		$assetsUrl = $this->modx->getOption('frontendmanager_assets_url', $config, $this->modx->getOption('assets_url') . 'components/frontendmanager/');
-		$connectorUrl = $assetsUrl . 'connector.php';
 
 		$this->config = array_merge(array(
 			'assetsUrl' => $assetsUrl,
 			'cssUrl' => $assetsUrl . 'css/',
 			'jsUrl' => $assetsUrl . 'js/',
-			'connectorUrl' => $connectorUrl,
 			'position' => $this->modx->getOption('frontendmanager_frontend_position', null, 'top'),
 			'offset' => (bool)$this->modx->getOption('frontendmanager_frontend_offset', null, false),
 			'hover' => (bool)$this->modx->getOption('frontendmanager_frontend_hover', null, false),
