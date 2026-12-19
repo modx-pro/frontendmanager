@@ -23,6 +23,7 @@ jobs:
     env:
       MODX_VERSION: 2.8.8-pl
       MODX_ROOT: ${{ github.workspace }}/modx
+      MYSQL_HOST: 127.0.0.1
       E2E_PORT: 8080
     steps:
       - uses: actions/checkout@v4
@@ -31,44 +32,9 @@ jobs:
           php-version: '7.4'
           extensions: pdo_mysql, mysqli, zip, gd, intl, curl
       - name: Download MODX
-        run: |
-          release="${MODX_VERSION%-pl}"
-          curl -fsSL -o "$RUNNER_TEMP/modx.zip" "https://modx.s3.amazonaws.com/releases/${release}/modx-${MODX_VERSION}.zip"
-          unzip -q "$RUNNER_TEMP/modx.zip" -d "$RUNNER_TEMP/modx"
-          mkdir -p "$MODX_ROOT"
-          cp -a "$RUNNER_TEMP/modx/modx-${MODX_VERSION}/." "$MODX_ROOT/"
+        run: bash _build/ci/modx-download.sh "$MODX_ROOT" "$RUNNER_TEMP"
       - name: Configure MODX
-        run: |
-          # The heredoc expands ${MODX_ROOT} on purpose.
-          cat > "$MODX_ROOT/setup/config.xml" <<XML
-          <modx>
-          <database_type>mysql</database_type>
-          <database_server>127.0.0.1</database_server>
-          <database>modx</database>
-          <database_user>root</database_user>
-          <database_password>root</database_password>
-          <database_connection_charset>utf8mb4</database_connection_charset>
-          <database_charset>utf8mb4</database_charset>
-          <database_collation>utf8mb4_unicode_ci</database_collation>
-          <table_prefix>modx_</table_prefix>
-          <https_port>443</https_port>
-          <http_host>localhost</http_host>
-          <inplace>0</inplace>
-          <unpacked>0</unpacked>
-          <language>en</language>
-          <cmsadmin>admin</cmsadmin>
-          <cmspassword>AdminAdmin1</cmspassword>
-          <cmsadminemail>admin@example.com</cmsadminemail>
-          <core_path>${MODX_ROOT}/core/</core_path>
-          <context_mgr_path>${MODX_ROOT}/manager/</context_mgr_path>
-          <context_mgr_url>/manager/</context_mgr_url>
-          <context_connectors_path>${MODX_ROOT}/connectors/</context_connectors_path>
-          <context_connectors_url>/connectors/</context_connectors_url>
-          <context_web_path>${MODX_ROOT}/</context_web_path>
-          <context_web_url>/</context_web_url>
-          <remove_setup_directory>0</remove_setup_directory>
-          </modx>
-          XML
+        run: bash _build/ci/modx-config.sh "$MODX_ROOT"
       - name: Run MODX setup
         run: php "$MODX_ROOT/setup/index.php" --installmode=new --config="$MODX_ROOT/setup/config.xml"
       - name: Verify the database

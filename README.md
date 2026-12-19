@@ -70,6 +70,11 @@ The iframe can open not only the links of the FrontendManager panel but any mana
 
 ## Development
 
+- Dev environment: `scripts/dev-up.sh` starts MODX 2.8.8 on PHP 7.4 at http://localhost:8080 (admin / AdminAdmin1). The MODX tree and database live in Docker volumes, not in the checkout.
+  - Variables: `MODX_VERSION` (default `2.8.8-pl`), `PHP_VERSION` (default `7.4`), `HTTP_PORT` (default `8080`), `MARIADB_VERSION`, `COMPOSE_PROJECT_NAME`.
+  - MODX 3: `MODX_VERSION=3.2.4-pl PHP_VERSION=8.2 HTTP_PORT=8081 scripts/dev-up.sh`.
+  - Switch versions or start clean: `docker compose down -v`, then `scripts/dev-up.sh`.
+  - Stop: `docker compose down` (`-v` also drops the database).
 - PHP tests: `composer install && vendor/bin/phpunit`
 - JS unit tests: `npm install && npm run test:js`
 - JS lint and syntax check: `npm run lint:js && npm run check:syntax`
