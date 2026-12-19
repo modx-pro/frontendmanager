@@ -50,6 +50,7 @@ class frontendManager {
 			'jsUrl' => $this->config['jsUrl'],
 			'cssUrl' => $this->config['cssUrl'],
 			'position' => $this->config['position'],
+			'offset' => (bool)$this->modx->getOption('frontendmanager_frontend_offset', null, false),
 			'auth' => $this->modx->user->getUserToken('mgr'),
 			'modal' => [
 				'textModalLoad' => $this->modx->lexicon('frontendmanager_text_modal_load')

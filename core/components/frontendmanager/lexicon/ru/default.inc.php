@@ -7,6 +7,8 @@ $_lang['setting_frontendmanager_frontend_js'] = 'Скрипт для frontend';
 $_lang['setting_frontendmanager_frontend_tpl'] = 'Чанк панели для frontend';
 $_lang['setting_frontendmanager_frontend_position'] = 'Размещение панели';
 $_lang['setting_frontendmanager_frontend_position_desc'] = 'top или bottom';
+$_lang['setting_frontendmanager_frontend_offset'] = 'Учитывать высоту панели';
+$_lang['setting_frontendmanager_frontend_offset_desc'] = 'Сдвигать страницу на высоту панели, чтобы она не перекрывала контент. Для позиции bottom добавляется отступ снизу. По умолчанию выключено.';
 
 $_lang['area_frontendmanager_manager'] = 'Manager';
 $_lang['setting_frontendmanager_contenttypes'] = 'Типы содержимого';

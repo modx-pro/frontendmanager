@@ -115,6 +115,15 @@ body.fm-pos-bottom .fm-panel {
 	top: auto;
 }
 
+/* Opt-in: shift the page by the measured panel height (frontendmanager_frontend_offset). */
+body.fm-offset:not(.fm-hide):not(.fm-pos-bottom) {
+	padding-top: var(--fm-panel-height, 0px);
+}
+
+body.fm-offset:not(.fm-hide).fm-pos-bottom {
+	padding-bottom: var(--fm-panel-height, 0px);
+}
+
 body.fm-hide .fm-panel,
 body.fm-hide .fm-row {
 	background-color: transparent;

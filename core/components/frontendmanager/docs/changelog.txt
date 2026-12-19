@@ -1,5 +1,9 @@
 Changelog for frontendManager.
 
+2.0.1-pl
+==============
+- Добавлена системная настройка frontendmanager_frontend_offset: сдвиг страницы на высоту панели FM (по умолчанию выключена)
+
 2.0.0-pl
 ==============
 - Замена Jquery на Vanila JS

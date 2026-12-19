@@ -36,6 +36,16 @@ const frontendManager = {
 
 		this.createModal();
 		this.panel.classList.add('fm-panel--show');
+
+		if (frontendManagerConfig.offset) {
+			document.body.classList.add('fm-offset');
+			this.updatePanelOffset();
+			window.addEventListener('resize', () => this.updatePanelOffset());
+		}
+	},
+	updatePanelOffset() {
+		const height = this.panel.getBoundingClientRect().height;
+		document.documentElement.style.setProperty('--fm-panel-height', `${height}px`);
 	},
 	createModal() {
 		const { className, id: modalId } = this.config.modal;

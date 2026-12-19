@@ -7,6 +7,8 @@ $_lang['setting_frontendmanager_frontend_js'] = 'Frontend js file';
 $_lang['setting_frontendmanager_frontend_tpl'] = 'Frontend chunk';
 $_lang['setting_frontendmanager_frontend_position'] = 'Panel position';
 $_lang['setting_frontendmanager_frontend_position_desc'] = '"top" or "bottom"';
+$_lang['setting_frontendmanager_frontend_offset'] = 'Offset page by panel height';
+$_lang['setting_frontendmanager_frontend_offset_desc'] = 'Shift the page by the panel height so the panel does not overlap content. For the bottom position the padding is added at the bottom. Disabled by default.';
 
 $_lang['area_frontendmanager_manager'] = 'Manager';
 $_lang['setting_frontendmanager_contenttypes'] = 'Allowed content types';
