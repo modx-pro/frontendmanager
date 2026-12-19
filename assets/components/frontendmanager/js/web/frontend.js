@@ -36,7 +36,7 @@ const frontendManager = {
 		document.querySelectorAll(`.${className.modeButton}`)
 			.forEach((i) => i.addEventListener('click', (e) => {
 				e.preventDefault();
-				document.cookie = `${cookieKey}=${document.body.classList.contains(cookieKey) ? '' : '1'}`;
+				document.cookie = `${cookieKey}=${document.body.classList.contains(cookieKey) ? '' : '1'}; path=/; SameSite=Lax`;
 				document.body.classList.toggle(cookieKey);
 				if (frontendManagerConfig.offset) {
 					this.updatePanelHeight();
@@ -142,8 +142,11 @@ const frontendManager = {
 		this.iframe.src = '';
 	},
 	getCookie(name) {
-		const result = document.cookie.match(`(^|[^;]+)\s*${name}\s*=\s*([^;]+)`);
-		return result ? decodeURIComponent(result.pop()) : undefined;
+		const prefix = name + '=';
+		const item = document.cookie.split(';')
+			.map((part) => part.trim())
+			.find((part) => part.indexOf(prefix) === 0);
+		return item ? decodeURIComponent(item.slice(prefix.length)) : undefined;
 	}
 };
 
