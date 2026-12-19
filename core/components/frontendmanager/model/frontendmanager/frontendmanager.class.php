@@ -196,7 +196,7 @@ class frontendManager {
 		if ($this->modx->hasPermission('edit_document')) {
 			$items[] = $this->panelItem($managerUrl . '?a=resource/update&id=' . $resourceId, 'edit', 'frontendmanager_btn_edit');
 		}
-		if ($this->modx->hasPermission('menu_user')) {
+		if ($this->modx->hasPermission('edit_user')) {
 			$items[] = $this->panelItem($managerUrl . '?a=security/user', 'user', 'frontendmanager_btn_users');
 		}
 		if ($ordersUrl !== '') {
@@ -218,8 +218,13 @@ class frontendManager {
 		$results = $this->modx->invokeEvent('OnFrontendManagerPanelItems', ['items' => $items]);
 		if (is_array($results)) {
 			foreach ($results as $result) {
-				if (is_array($result)) {
-					$items = array_merge($items, $result);
+				if (!is_array($result)) {
+					continue;
+				}
+				foreach ($result as $item) {
+					if (is_array($item) && !empty($item['url']) && !empty($item['label'])) {
+						$items[] = array_merge(['icon' => 'edit', 'action' => 'iframe'], $item);
+					}
 				}
 			}
 		}

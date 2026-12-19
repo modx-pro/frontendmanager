@@ -20,6 +20,8 @@ class ModxStub
     public $permissions = [];
     /** @var array */
     public $events = [];
+    /** @var array */
+    public $invokedEvents = [];
 
     public function getOption($key, $options = null, $default = null)
     {
@@ -28,6 +30,8 @@ class ModxStub
 
     public function invokeEvent($name, array $params = [])
     {
+        $this->invokedEvents[$name] = $params;
+
         return isset($this->events[$name]) ? $this->events[$name] : [];
     }
 

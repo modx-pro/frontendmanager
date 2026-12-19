@@ -89,7 +89,7 @@ class OrdersTest extends TestCase
 
     public function testPanelItemsFollowPermissions()
     {
-        $this->modx->permissions = ['edit_document', 'menu_user', 'edit_context', 'settings', 'error_log_view', 'empty_cache'];
+        $this->modx->permissions = ['edit_document', 'edit_user', 'edit_context', 'settings', 'error_log_view', 'empty_cache'];
 
         $items = $this->invoke('getPanelItems', ['/manager/?a=mgr/orders&namespace=minishop3']);
 
@@ -111,13 +111,22 @@ class OrdersTest extends TestCase
 
     public function testPanelItemsCanBeExtendedByEvent()
     {
-        $this->modx->events['OnFrontendManagerPanelItems'] = [[
-            ['url' => 'https://example.com/x', 'icon' => 'edit', 'label' => 'custom', 'action' => 'iframe'],
-        ]];
+        $this->modx->permissions = ['empty_cache'];
+        $this->modx->events['OnFrontendManagerPanelItems'] = [
+            [
+                ['url' => 'https://example.com/x', 'label' => 'custom'],
+                ['url' => 'https://example.com/y', 'label' => 'custom2', 'icon' => 'user', 'action' => 'iframe'],
+                'not an item',
+            ],
+            'not an array',
+        ];
 
         $items = $this->invoke('getPanelItems', ['']);
 
-        $this->assertCount(1, $items);
-        $this->assertSame('https://example.com/x', $items[0]['url']);
+        $this->assertCount(3, $items);
+        $this->assertSame('cache', $items[0]['action']);
+        $this->assertSame('iframe', $items[1]['action']);
+        $this->assertSame('user', $items[2]['icon']);
+        $this->assertArrayHasKey('items', $this->modx->invokedEvents['OnFrontendManagerPanelItems']);
     }
 }
