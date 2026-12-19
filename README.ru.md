@@ -80,7 +80,7 @@
 - PHP-тесты: `composer install && vendor/bin/phpunit`
 - JS unit-тесты: `npm install && npm run test:js`
 - JS-линтинг и проверка синтаксиса: `npm run lint:js && npm run check:syntax`
-- E2E (Playwright): запущенный MODX-стенд с admin / AdminAdmin1, затем `FM_E2E_BASE_URL=http://127.0.0.1:18090 npm run test:e2e`
+- E2E (Playwright): запущенный MODX-стенд с admin / AdminAdmin1, затем `FM_E2E_BASE_URL=http://127.0.0.1:8080 npm run test:e2e`
 
 ## Требования
 
@@ -90,7 +90,7 @@
 
 ### Браузеры
 
-Панель рассчитана на современные браузеры: нужны ES2017+, `fetch`, `:scope`/`:is()` в CSS-селекторах. `ResizeObserver` используется, если он есть. Internet Explorer не поддерживается.
+Панель рассчитана на современные браузеры: нужны ES2019+, `fetch`, `:scope` в JS-селекторах; в CSS используются кастомные свойства и flexbox `gap`. `ResizeObserver` используется, если он есть, с fallback на `resize`. Internet Explorer не поддерживается.
 
 ## Лицензия
 

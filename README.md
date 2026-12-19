@@ -80,7 +80,7 @@ The iframe can open not only the links of the FrontendManager panel but any mana
 - PHP tests: `composer install && vendor/bin/phpunit`
 - JS unit tests: `npm install && npm run test:js`
 - JS lint and syntax check: `npm run lint:js && npm run check:syntax`
-- E2E tests (Playwright): start a MODX stand with admin / AdminAdmin1 and run `FM_E2E_BASE_URL=http://127.0.0.1:18090 npm run test:e2e`
+- E2E tests (Playwright): start a MODX stand with admin / AdminAdmin1 and run `FM_E2E_BASE_URL=http://127.0.0.1:8080 npm run test:e2e`
 
 ## Requirements
 
@@ -90,7 +90,7 @@ The iframe can open not only the links of the FrontendManager panel but any mana
 
 ### Browsers
 
-The panel targets modern browsers: it needs ES2017+, `fetch`, and `:scope`/`:is()` CSS selectors. `ResizeObserver` is used when available. Internet Explorer is not supported.
+The panel targets modern browsers: it needs ES2019+, `fetch`, and `:scope` in JS selectors; the CSS uses custom properties and flexbox `gap`. `ResizeObserver` is used when available, with a `resize` fallback. Internet Explorer is not supported.
 
 ## License
 
