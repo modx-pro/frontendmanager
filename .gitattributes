@@ -8,22 +8,31 @@
 *.sh text eol=lf
 *.tpl text eol=lf
 *.txt text eol=lf
-*.xml text eol=lf
 *.yml text eol=lf
-*.yaml text eol=lf
 *.css text eol=lf
+*.scss text eol=lf
+*.html text eol=lf
+*.svg text eol=lf
+
+# Binary files must never be line-ending converted.
+*.zip binary
+*.png binary
+*.gif binary
+*.eot binary
+*.ttf binary
+*.woff binary
+*.woff2 binary
 
 # Dev-only files, not part of a distribution archive.
 /.github export-ignore
 /_build export-ignore
-/_packages export-ignore
 /docker export-ignore
 /docker-compose.yml export-ignore
+/scripts export-ignore
 /tests export-ignore
 /.dockerignore export-ignore
 /.gitignore export-ignore
 /.oxlintrc.json export-ignore
-/composer.json export-ignore
 /composer.lock export-ignore
 /package.json export-ignore
 /package-lock.json export-ignore
