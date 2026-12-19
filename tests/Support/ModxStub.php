@@ -18,10 +18,21 @@ class ModxStub
     public $context = null;
     /** @var array */
     public $permissions = [];
+    /** @var array */
+    public $events = [];
+    /** @var array */
+    public $invokedEvents = [];
 
     public function getOption($key, $options = null, $default = null)
     {
         return array_key_exists($key, $this->options) ? $this->options[$key] : $default;
+    }
+
+    public function invokeEvent($name, array $params = [])
+    {
+        $this->invokedEvents[$name] = $params;
+
+        return isset($this->events[$name]) ? $this->events[$name] : [];
     }
 
     public function getVersionData()

@@ -7,6 +7,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### Added
 
+- Событие `OnFrontendManagerPanelItems` для добавления своих пунктов в панель FM: плагин возвращает массив элементов с ключами `url`, `icon`, `label`, `action` (#74).
 - Системная настройка `frontendmanager_frontend_offset`: сдвиг страницы на высоту панели FM (по умолчанию выключена).
 - Системная настройка `frontendmanager_frontend_hover`: раскрытие скрытой панели FM при наведении или фокусе (по умолчанию выключена).
 - Описание настроек `frontendmanager_ignore_resources` и `frontendmanager_ignore_templates` и пример открытия ссылок в iframe панели в README (#28).
@@ -21,6 +22,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### Changed
 
+- Пункты меню панели FM выводятся по правам MODX: `edit_document`, `menu_user`, `edit_context`, `settings`, `error_log_view`, `empty_cache` (#74).
 - Меню панели FM собирается из массива элементов и рендерится Fenom-циклом вместо захардкоженных ссылок (#50).
 - Поддержка MODX 3: README больше не ограничивает версию MODX сверху (#30).
 - Билдер переработан: единый `_build/build.php`, `_build/config.inc.php`, `_build/elements/` и `_build/resolvers/`.

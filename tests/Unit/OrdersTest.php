@@ -87,10 +87,9 @@ class OrdersTest extends TestCase
         $this->assertSame('https://example.com/orders', $this->invoke('getOrdersUrl'));
     }
 
-    public function testPanelItemsIncludeOrdersAndCache()
+    public function testPanelItemsFollowPermissions()
     {
-        $this->modx->namespaces = ['minishop3' => true];
-        $this->modx->permissions = ['empty_cache'];
+        $this->modx->permissions = ['edit_document', 'edit_user', 'edit_context', 'settings', 'error_log_view', 'empty_cache'];
 
         $items = $this->invoke('getPanelItems', ['/manager/?a=mgr/orders&namespace=minishop3']);
 
@@ -100,13 +99,34 @@ class OrdersTest extends TestCase
         $this->assertSame('/manager/?a=resource/update&id=5', $items[0]['url']);
     }
 
-    public function testPanelItemsHideCacheWithoutPermission()
+    public function testPanelItemsHideItemsWithoutPermission()
     {
+        $this->modx->permissions = ['empty_cache'];
+
         $items = $this->invoke('getPanelItems', ['']);
 
-        $this->assertCount(5, $items);
-        $this->assertSame([], array_filter($items, function ($item) {
-            return $item['action'] === 'cache';
-        }));
+        $this->assertCount(1, $items);
+        $this->assertSame('cache', $items[0]['action']);
+    }
+
+    public function testPanelItemsCanBeExtendedByEvent()
+    {
+        $this->modx->permissions = ['empty_cache'];
+        $this->modx->events['OnFrontendManagerPanelItems'] = [
+            [
+                ['url' => 'https://example.com/x', 'label' => 'custom'],
+                ['url' => 'https://example.com/y', 'label' => 'custom2', 'icon' => 'user', 'action' => 'iframe'],
+                'not an item',
+            ],
+            'not an array',
+        ];
+
+        $items = $this->invoke('getPanelItems', ['']);
+
+        $this->assertCount(3, $items);
+        $this->assertSame('cache', $items[0]['action']);
+        $this->assertSame('iframe', $items[1]['action']);
+        $this->assertSame('user', $items[2]['icon']);
+        $this->assertArrayHasKey('items', $this->modx->invokedEvents['OnFrontendManagerPanelItems']);
     }
 }
