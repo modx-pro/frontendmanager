@@ -69,7 +69,7 @@ class frontendManager {
 			'connectorUrl' => MODX_CONNECTORS_URL . 'index.php',
 			'modal' => [
 				'textModalLoad' => $this->modx->lexicon('frontendmanager_text_modal_load'),
-				'textModalTitle' => $this->modx->lexicon('frontendmanager_text_modal_title'),
+				'textModalTitle' => $this->modx->lexicon('frontendmanager_manager_title'),
 			],
 		);
 

@@ -135,7 +135,20 @@ const frontendManager = {
 	open(url) {
 		const scrollPadding = window.innerWidth - document.documentElement.clientWidth;
 
+		this.previousFocus = document.activeElement;
 		this.iframe.src = url + '&frame=1';
+		this.iframe.addEventListener('load', () => {
+			try {
+				this.iframe.contentDocument.addEventListener('keydown', (e) => {
+					if (e.key === 'Escape') {
+						this.close();
+					}
+				});
+			}
+			catch (e) {
+				// Cross-origin iframe: the Escape handler stays on the parent document.
+			}
+		});
 		document.body.style.overflow = 'hidden';
 		document.body.append(this.modal);
 
@@ -148,6 +161,10 @@ const frontendManager = {
 		document.body.style.overflow = '';
 		document.body.style.paddingRight = '';
 		this.iframe.src = '';
+		if (this.previousFocus && this.previousFocus.focus) {
+			this.previousFocus.focus();
+		}
+		this.previousFocus = null;
 	},
 	setCookie(name, value) {
 		if (value) {

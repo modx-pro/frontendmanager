@@ -84,6 +84,11 @@
 	opacity: 1;
 }
 
+.fm-panel a:focus-visible {
+	outline: 2px solid #fff !important;
+	outline-offset: -2px;
+}
+
 .fm-panel a span[class^="fm-icon-"]>img {
 	display: none;
 }
