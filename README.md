@@ -5,6 +5,8 @@
 [![pdoTools](https://img.shields.io/badge/pdoTools-required-3B5C69)](https://github.com/modx-pro/pdoTools)
 [![License](https://img.shields.io/badge/license-GPL--2.0-blue)](core/components/frontendmanager/docs/license.txt)
 
+Russian version: [README.ru.md](README.ru.md).
+
 **FrontendManager (FM)** is a **MODX Revolution** management panel rendered right on the frontend of the site: quick access to page editing, users, context settings and other manager sections in a modal iframe, without leaving the page.
 
 The component loads the manager frame and injects a bit of CSS to hide the unnecessary blocks.
@@ -85,6 +87,10 @@ The iframe can open not only the links of the FrontendManager panel but any mana
 - **MODX Revolution**: >= 2.7 (2.x and 3.x)
 - **PHP**: >= 7.4
 - **pdoTools**: required dependency (installed automatically)
+
+### Browsers
+
+The panel targets modern browsers: it needs ES2017+, `fetch`, and `:scope`/`:is()` CSS selectors. `ResizeObserver` is used when available. Internet Explorer is not supported.
 
 ## License
 
