@@ -1,8 +1,12 @@
 {
   "name": "frontendmanager",
   "private": true,
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:js": "node --test tests/js/*.test.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1"

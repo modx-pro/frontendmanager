@@ -68,6 +68,12 @@ The iframe can open not only the links of the FrontendManager panel but any mana
 <a href="/manager/?a=resource/update&id=111" onclick="event.preventDefault();frontendManager.open(this.href)">edit</a>
 ```
 
+## Development
+
+- PHP tests: `composer install && vendor/bin/phpunit`
+- JS unit tests: `npm install && npm run test:js`
+- E2E tests (Playwright): start a MODX stand with admin / AdminAdmin1 and run `FM_E2E_BASE_URL=http://127.0.0.1:18090 npm run test:e2e`
+
 ## Requirements
 
 - **MODX Revolution**: >= 2.7 (2.x and 3.x)
