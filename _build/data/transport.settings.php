@@ -28,6 +28,11 @@ $tmp = array(
 		'value' => '0',
 		'area' => 'frontendmanager_frontend',
 	),
+	'frontend_hover' => array(
+		'xtype' => 'combo-boolean',
+		'value' => '0',
+		'area' => 'frontendmanager_frontend',
+	),
 	'contenttypes' => array(
 		'xtype' => 'textfield',
 		'value' => '1',
