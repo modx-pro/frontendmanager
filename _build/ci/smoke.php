@@ -3,7 +3,12 @@
  * Smoke check after the package was installed on a MODX stand in CI.
  * Usage: MODX_ROOT=/path/to/modx php _build/ci/smoke.php
  */
-$root = rtrim(getenv('MODX_ROOT'), '/') . '/';
+$root = getenv('MODX_ROOT');
+if ($root === false || $root === '') {
+    fwrite(STDERR, "MODX_ROOT is not set\n");
+    exit(1);
+}
+$root = rtrim($root, '/') . '/';
 if (!is_file($root . 'config.core.php')) {
     fwrite(STDERR, "MODX_ROOT does not contain config.core.php: {$root}\n");
     exit(1);
