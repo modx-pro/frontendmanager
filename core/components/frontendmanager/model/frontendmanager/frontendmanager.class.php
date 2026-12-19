@@ -72,11 +72,39 @@ class frontendManager {
 		$assets[] = '<script defer>frontendManagerConfig=' . $this->modx->toJSON($config_js) . ';</script>';
 		$assets[] = '<script src="' . $this->config['jsUrl'].'web/'.$this->modx->getOption('frontendmanager_frontend_js', NULL, 'frontend.js') . '" defer></script>';
 
-		$chunk_fm = $this->pdoTools->getChunk($this->modx->getOption('frontendmanager_frontend_tpl', NULL, 'tpl.frontendmanager.panel'));
+		$chunk_fm = $this->pdoTools->getChunk($this->modx->getOption('frontendmanager_frontend_tpl', NULL, 'tpl.frontendmanager.panel'), ['orders_url' => $this->getOrdersUrl()]);
 
 		$assets = join(PHP_EOL, $assets);
 
 		$output = preg_replace("/(<\/head>)/i", $assets . "\n\\1", $output, 1);
 		$output = preg_replace("/(<\/body>)/i", $chunk_fm . "\n\\1", $output, 1);
+	}
+
+	/**
+	 * The orders page URL: the system setting or the manager page of the installed shop.
+	 * @return string
+	 */
+	protected function getOrdersUrl() {
+		$url = trim((string)$this->modx->getOption('frontendmanager_orders_url', null, ''));
+		if ($url !== '') {
+			return $url;
+		}
+
+		$version = $this->modx->getVersionData();
+		$fullVersion = isset($version['full_version']) ? $version['full_version'] : '0';
+		// MiniShop2 does not work on MODX 3, MiniShop3 is the shop there.
+		$namespaces = version_compare($fullVersion, '3.0', '>=')
+			? ['minishop3']
+			: ['minishop2'];
+		$managerUrl = $this->modx->getOption('manager_url', null, MODX_MANAGER_URL);
+
+		foreach ($namespaces as $namespace) {
+			if ($this->modx->getObject('modNamespace', ['name' => $namespace])
+				&& is_dir(MODX_CORE_PATH . 'components/' . $namespace)) {
+				return $managerUrl . '?a=mgr/orders&namespace=' . $namespace;
+			}
+		}
+
+		return '';
 	}
 }

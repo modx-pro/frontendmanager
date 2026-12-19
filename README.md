@@ -13,7 +13,7 @@ The component loads the manager frame and injects a bit of CSS to hide the unnec
 
 - Edit the current page
 - Users
-- Orders (MiniShop2)
+- Orders (MiniShop2 / MiniShop3)
 - Context settings
 - System settings
 - Error log
@@ -42,6 +42,7 @@ All options are available in the MODX system settings (the **Frontend** and **Ma
 | `frontendmanager_ignore_templates` | Ignore resources with these templates (IDs, comma-separated). | |
 | `frontendmanager_ignore_resources` | Ignore these resources (IDs, comma-separated). | |
 | `frontendmanager_active_groups` | Render the panel only for these user groups. | `Administrator` |
+| `frontendmanager_orders_url` | Orders page URL. When empty, it is detected from the installed MiniShop2/MiniShop3; without a shop the item is hidden. | |
 | `frontendmanager_frontend_tpl` | Frontend panel chunk. | `tpl.frontendmanager` |
 | `frontendmanager_frontend_css` | Frontend styles file. | `frontend.css` |
 | `frontendmanager_frontend_js` | Frontend script file. | `frontend.js` |
