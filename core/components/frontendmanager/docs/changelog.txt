@@ -18,6 +18,10 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - Минимальные требования: MODX 2.7 и PHP 7.4.
 - README переведён на английский и структурирован: бейджи, таблица настроек, разделы установки и требований.
 
+### Removed
+
+- Неработающий `index.class.php` и ключ `connectorUrl` в конфиге, ведущий на несуществующий `connector.php` (#43).
+
 ### Fixed
 
 - Очистка кэша из панели FM: используется коннектор `system/clearcache` вместо неработающего в MODX 3 `?a=system/refresh_site` (#30).
