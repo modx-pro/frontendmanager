@@ -115,12 +115,13 @@ const frontendManager = {
 		});
 	},
 	clearCache() {
-		const body = 'action=system/clearcache&HTTP_MODAUTH=' + encodeURIComponent(frontendManagerConfig.auth);
-
 		fetch(frontendManagerConfig.connectorUrl, {
 			method: 'POST',
-			headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
-			body,
+			headers: {
+				'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+				'X-Requested-With': 'XMLHttpRequest',
+			},
+			body: 'action=clearCache',
 			credentials: 'same-origin',
 		})
 			.then((response) => response.json())

@@ -25,6 +25,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### Fixed
 
+- Токен mgr-сессии больше не выводится в HTML фронтенда: очистка кэша идёт через коннектор дополнения с проверкой сессии, права `empty_cache`, POST и same-origin заголовка (#49).
 - Ссылка MODX в новой вкладке получила `rel="noopener noreferrer"` (reverse tabnabbing) (#48).
 - Доступность панели и модалки: `aria-label` у ссылок, `title` у iframe, закрытие по Escape (включая iframe), возврат фокуса, видимый focus-ring, убран лишний `tabindex` у панели (#47).
 - Cookie `fm-hide`: разбор без регэкспа, `path=/; SameSite=Lax`, удаление при выключении и миграция старой cookie каталога (#46).
