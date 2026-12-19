@@ -21,6 +21,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 ### Removed
 
 - Неработающий `index.class.php` и ключ `connectorUrl` в конфиге, ведущий на несуществующий `connector.php` (#43).
+- Неиспользуемая библиотека ContentTools в `assets/components/frontendmanager/vendor/contenttools/` (#44).
 
 ### Fixed
 
