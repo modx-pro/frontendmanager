@@ -25,6 +25,7 @@ $allMessages = [
 		'not_found_during_installation' => 'Дополнение <b>{package}</b> не найдено при установке',
 		'installed' => 'Дополнение <b>{package}</b> установлено',
 		'install_failed' => 'Не удалось установить дополнение <b>{package}</b>. Установите его вручную в менеджере пакетов, иначе панель FM не будет работать',
+		'unsatisfied' => 'Дополнение <b>{package}</b> ({signature}) требует {requires}. Сейчас PHP {php}, MODX {modx}. Установите совместимую версию вручную в менеджере пакетов',
 	],
 	'en' => [
 		'already_installed' => 'The add-on <b>{package}</b> is already installed',
@@ -36,6 +37,7 @@ $allMessages = [
 		'not_found_during_installation' => 'The add-on <b>{package}</b> was not found during installation',
 		'installed' => 'The add-on <b>{package}</b> has been installed',
 		'install_failed' => 'Failed to install the add-on <b>{package}</b>. Install it manually in the package manager, otherwise the FM panel will not work',
+		'unsatisfied' => 'The add-on <b>{package}</b> ({signature}) requires {requires}. Current PHP {php}, MODX {modx}. Install a compatible version manually in the package manager',
 	],
 ];
 
@@ -101,22 +103,32 @@ $installPackage = function ($packageName, array $packageData) use ($modx, $messa
 		return ['success' => 0, 'message' => $message('provider_not_found', ['package' => $packageName])];
 	}
 
+	// latest() returns every release of the package, newest first in common installs.
+	$rows = [];
 	try {
-		$result = $provider->find(['query' => $packageName]);
+		$rows = $provider->latest($packageName);
 	}
 	catch (Exception $e) {
-		$result = null;
+		$rows = [];
 	}
-	// find() normally returns [total, rows], but some versions return rows only.
-	$rows = [];
-	if (is_array($result)) {
-		if (isset($result[1]) && is_array($result[1])) {
-			$rows = $result[1];
+	if (!is_array($rows) || !$rows) {
+		try {
+			$result = $provider->find(['query' => $packageName]);
 		}
-		elseif (isset($result[0]) && is_array($result[0]) && isset($result[0]['name'])) {
-			$rows = $result;
+		catch (Exception $e) {
+			$result = null;
+		}
+		// find() normally returns [total, rows], but some versions return rows only.
+		if (is_array($result)) {
+			if (isset($result[1]) && is_array($result[1])) {
+				$rows = $result[1];
+			}
+			elseif (isset($result[0]) && is_array($result[0]) && isset($result[0]['name'])) {
+				$rows = $result;
+			}
 		}
 	}
+
 	$candidates = array_values(array_filter($rows, function ($item) use ($packageName) {
 		return isset($item['name']) && strtolower($item['name']) === strtolower($packageName);
 	}));
@@ -127,9 +139,14 @@ $installPackage = function ($packageName, array $packageData) use ($modx, $messa
 		])];
 	}
 
-	// Pick the newest package that supports this MODX version.
-	$installable = null;
+	// Try the newest release first and fall back to older ones.
+	usort($candidates, function ($a, $b) use ($getVersion) {
+		return version_compare($getVersion($b), $getVersion($a));
+	});
+
 	$requiredVersion = '0';
+	$response = null;
+	$requirementResponse = null;
 	foreach ($candidates as $candidate) {
 		$minimum = !empty($candidate['minimum_supports']) ? $candidate['minimum_supports'] : '0';
 		if (version_compare($minimum, $requiredVersion, '>')) {
@@ -142,32 +159,69 @@ $installPackage = function ($packageName, array $packageData) use ($modx, $messa
 		if ($breaksAt !== '' && version_compare($modxVersion, $breaksAt, '>=')) {
 			continue;
 		}
-		if ($installable === null || version_compare($getVersion($candidate), $getVersion($installable), '>')) {
-			$installable = $candidate;
+
+		$args = !empty($candidate['location']) ? ['location' => $candidate['location']] : [];
+		if (!$provider->transfer($candidate['signature'], null, $args)) {
+			$response = ['success' => 0, 'message' => $message('download_failed', ['package' => $packageName])];
+			continue;
 		}
-	}
-	if ($installable === null) {
-		$requirement = version_compare($requiredVersion, '0', '>')
-			? $message('requirement', ['version' => $requiredVersion])
-			: '';
-		return ['success' => 0, 'message' => $message('not_compatible', ['package' => $packageName, 'requirement' => $requirement])];
+
+		$package = $modx->getObject('transport.modTransportPackage', ['signature' => $candidate['signature']]);
+		if (!$package) {
+			$response = ['success' => 0, 'message' => $message('not_found_during_installation', ['package' => $packageName])];
+			continue;
+		}
+
+		// The transport attributes name the PHP and MODX versions the release needs.
+		$attributes = $package->get('attributes');
+		$requires = is_array($attributes) && isset($attributes['requires']) && is_array($attributes['requires'])
+			? $attributes['requires']
+			: [];
+		$unsatisfied = [];
+		if (isset($requires['php']) && !xPDOTransport::satisfies(PHP_VERSION, $requires['php'])) {
+			$unsatisfied['php'] = $requires['php'];
+		}
+		if (isset($requires['modx']) && !xPDOTransport::satisfies($modxVersion, $requires['modx'])) {
+			$unsatisfied['modx'] = $requires['modx'];
+		}
+		if ($unsatisfied) {
+			// This release does not fit: drop it and try an older one.
+			$package->remove();
+			@unlink($modx->getOption('core_path') . 'packages/' . $candidate['signature'] . '.transport.zip');
+			$requiresText = [];
+			foreach ($unsatisfied as $dependency => $constraint) {
+				$requiresText[] = $dependency . ' ' . $constraint;
+			}
+			$requirementResponse = ['success' => 0, 'message' => $message('unsatisfied', [
+				'package' => $packageName,
+				'signature' => $candidate['signature'],
+				'requires' => implode(', ', $requiresText),
+				'php' => PHP_VERSION,
+				'modx' => $modxVersion,
+			])];
+			continue;
+		}
+
+		if ($package->save() && $package->install()) {
+			return ['success' => 1, 'message' => $message('installed', ['package' => $packageName])];
+		}
+
+		// Not a requirement problem: keep the package so it can be retried by hand.
+		$response = ['success' => 0, 'message' => $message('install_failed', ['package' => $packageName])];
+		break;
 	}
 
-	$args = !empty($installable['location']) ? ['location' => $installable['location']] : [];
-	if (!$provider->transfer($installable['signature'], null, $args)) {
-		return ['success' => 0, 'message' => $message('download_failed', ['package' => $packageName])];
+	if ($requirementResponse) {
+		return $requirementResponse;
+	}
+	if ($response) {
+		return $response;
 	}
 
-	$package = $modx->getObject('transport.modTransportPackage', ['signature' => $installable['signature']]);
-	if (!$package) {
-		return ['success' => 0, 'message' => $message('not_found_during_installation', ['package' => $packageName])];
-	}
-
-	if ($package->save() && $package->install()) {
-		return ['success' => 1, 'message' => $message('installed', ['package' => $packageName])];
-	}
-
-	return ['success' => 0, 'message' => $message('install_failed', ['package' => $packageName])];
+	$requirement = version_compare($requiredVersion, '0', '>')
+		? $message('requirement', ['version' => $requiredVersion])
+		: '';
+	return ['success' => 0, 'message' => $message('not_compatible', ['package' => $packageName, 'requirement' => $requirement])];
 };
 
 $success = true;
