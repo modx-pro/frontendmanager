@@ -184,24 +184,44 @@ class frontendManager {
 
 	/**
 	 * Links of the panel menu.
+	 * Plugins can add their own links to the OnFrontendManagerPanelItems event:
+	 * return an array of items with the same keys (url, icon, label, action).
 	 * @param string $ordersUrl
 	 * @return array
 	 */
 	protected function getPanelItems($ordersUrl = '') {
 		$managerUrl = $this->modx->getOption('manager_url', null, MODX_MANAGER_URL);
 		$resourceId = $this->modx->resource ? $this->modx->resource->get('id') : '';
-		$items = [
-			$this->panelItem($managerUrl . '?a=resource/update&id=' . $resourceId, 'edit', 'frontendmanager_btn_edit'),
-			$this->panelItem($managerUrl . '?a=security/user', 'user', 'frontendmanager_btn_users'),
-		];
+		$items = [];
+		if ($this->modx->hasPermission('edit_document')) {
+			$items[] = $this->panelItem($managerUrl . '?a=resource/update&id=' . $resourceId, 'edit', 'frontendmanager_btn_edit');
+		}
+		if ($this->modx->hasPermission('menu_user')) {
+			$items[] = $this->panelItem($managerUrl . '?a=security/user', 'user', 'frontendmanager_btn_users');
+		}
 		if ($ordersUrl !== '') {
 			$items[] = $this->panelItem($ordersUrl, 'ms2', 'frontendmanager_btn_ms2');
 		}
-		$items[] = $this->panelItem($managerUrl . '?id=0&a=context/update&key=' . $this->modx->context->key, 'context', 'frontendmanager_btn_context');
-		$items[] = $this->panelItem($managerUrl . '?a=system/settings', 'settings', 'frontendmanager_btn_settings');
-		$items[] = $this->panelItem($managerUrl . '?a=system/event', 'log', 'frontendmanager_btn_log');
+		if ($this->modx->hasPermission('edit_context')) {
+			$items[] = $this->panelItem($managerUrl . '?id=0&a=context/update&key=' . $this->modx->context->key, 'context', 'frontendmanager_btn_context');
+		}
+		if ($this->modx->hasPermission('settings')) {
+			$items[] = $this->panelItem($managerUrl . '?a=system/settings', 'settings', 'frontendmanager_btn_settings');
+		}
+		if ($this->modx->hasPermission('error_log_view')) {
+			$items[] = $this->panelItem($managerUrl . '?a=system/event', 'log', 'frontendmanager_btn_log');
+		}
 		if ($this->modx->hasPermission('empty_cache')) {
 			$items[] = $this->panelItem('#', 'cache', 'frontendmanager_btn_cache', 'cache');
+		}
+
+		$results = $this->modx->invokeEvent('OnFrontendManagerPanelItems', ['items' => $items]);
+		if (is_array($results)) {
+			foreach ($results as $result) {
+				if (is_array($result)) {
+					$items = array_merge($items, $result);
+				}
+			}
 		}
 
 		return $items;

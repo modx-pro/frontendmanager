@@ -87,10 +87,9 @@ class OrdersTest extends TestCase
         $this->assertSame('https://example.com/orders', $this->invoke('getOrdersUrl'));
     }
 
-    public function testPanelItemsIncludeOrdersAndCache()
+    public function testPanelItemsFollowPermissions()
     {
-        $this->modx->namespaces = ['minishop3' => true];
-        $this->modx->permissions = ['empty_cache'];
+        $this->modx->permissions = ['edit_document', 'menu_user', 'edit_context', 'settings', 'error_log_view', 'empty_cache'];
 
         $items = $this->invoke('getPanelItems', ['/manager/?a=mgr/orders&namespace=minishop3']);
 
@@ -100,13 +99,25 @@ class OrdersTest extends TestCase
         $this->assertSame('/manager/?a=resource/update&id=5', $items[0]['url']);
     }
 
-    public function testPanelItemsHideCacheWithoutPermission()
+    public function testPanelItemsHideItemsWithoutPermission()
     {
+        $this->modx->permissions = ['empty_cache'];
+
         $items = $this->invoke('getPanelItems', ['']);
 
-        $this->assertCount(5, $items);
-        $this->assertSame([], array_filter($items, function ($item) {
-            return $item['action'] === 'cache';
-        }));
+        $this->assertCount(1, $items);
+        $this->assertSame('cache', $items[0]['action']);
+    }
+
+    public function testPanelItemsCanBeExtendedByEvent()
+    {
+        $this->modx->events['OnFrontendManagerPanelItems'] = [[
+            ['url' => 'https://example.com/x', 'icon' => 'edit', 'label' => 'custom', 'action' => 'iframe'],
+        ]];
+
+        $items = $this->invoke('getPanelItems', ['']);
+
+        $this->assertCount(1, $items);
+        $this->assertSame('https://example.com/x', $items[0]['url']);
     }
 }
