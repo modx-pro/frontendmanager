@@ -1,14 +1,10 @@
 // Smoke test of the FrontendManager panel on a real MODX stand.
 // Requires a running site with admin / AdminAdmin1 (the stand setup scripts create it).
 const { test, expect } = require('@playwright/test');
+const { login } = require('./support');
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/manager/');
-  await page.fill('#modx-login-username', 'admin');
-  await page.fill('#modx-login-password', 'AdminAdmin1');
-  await page.click('#modx-login-btn');
-  await expect(page.locator('#modx-leftbar')).toBeVisible();
-
+  await login(page);
   await page.goto('/');
   await expect(page.locator('.fm-panel')).toBeVisible();
 });
