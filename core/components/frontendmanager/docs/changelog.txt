@@ -1,52 +1,87 @@
-Changelog for frontendManager.
+# Changelog - frontendManager
 
-2.0.1-pl
-==============
-- Добавлена системная настройка frontendmanager_frontend_offset: сдвиг страницы на высоту панели FM (по умолчанию выключена)
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
+Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
-2.0.0-pl
-==============
-- Замена Jquery на Vanila JS
-- Улучшен UI 
-- Добавлены новые системные настройки (Игнорировать шаблоны/Игнорировать ресурсы/Ограничения по группам пользователей)
-- Исправлен баг с рендером вне body 
-- Убрана смесь синтаксиса в чанке
+## [Unreleased]
 
-1.0.9-beta
-==============
-- Фикс адреса админки
+### Added
 
-1.0.8-beta
-==============
-- Фикс событий плагина
+- Системная настройка `frontendmanager_frontend_offset`: сдвиг страницы на высоту панели FM (по умолчанию выключена).
 
-1.0.7-beta
-==============
-- Добавлена адаптивная верстка панели
+## [2.0.0-pl] - 2023-09-13
 
-1.0.5-beta
-==============
-- Исправлен серьезный баг с кэшэм
+### Added
 
-1.0.3-beta
-==============
-- Стили, скрипты, чанк вынесены в настройки
-- Перезагрузка страницы после сохранения
+- Новые системные настройки: игнорировать шаблоны, игнорировать ресурсы, ограничения по группам пользователей.
 
-1.0.1-beta
-==============
-- Добавлен класс для кнопки редактирования чанка
-- Убрано все лишнее при редактировании чанков
+### Changed
 
+- Замена jQuery на vanilla JS.
+- Улучшен UI.
+- Убрана смесь синтаксиса в чанке.
 
-1.0.0-beta
-==============
-- Opimized for MODX 2.3
-- Improved processors
-- Disabled plugin and system settings
-- Improved UI
-- Added grid actions
-- Added icons in menu
-- Added search in grid
-- Grid sorting
-- Enable and disable actions
+### Fixed
+
+- Рендер вне `body`.
+
+## [1.0.9-beta] - 2016-08-02
+
+### Fixed
+
+- Адрес админки.
+
+## [1.0.8-beta] - 2016-07-19
+
+### Fixed
+
+- События плагина.
+
+## [1.0.7-beta] - 2016-07-11
+
+### Added
+
+- Адаптивная вёрстка панели.
+
+## [1.0.5-beta] - 2016-07-11
+
+### Fixed
+
+- Серьёзный баг с кэшем.
+
+## [1.0.3-beta] - 2016-07-11
+
+### Added
+
+- Перезагрузка страницы после сохранения.
+
+### Changed
+
+- Стили, скрипты и чанк вынесены в настройки.
+
+## [1.0.1-beta] - 2016-07-01
+
+### Added
+
+- Класс для кнопки редактирования чанка.
+
+### Changed
+
+- Убрано всё лишнее при редактировании чанков.
+
+## [1.0.0-beta] - 2016-06-30
+
+### Added
+
+- Grid actions.
+- Icons in menu.
+- Search in grid.
+- Grid sorting.
+- Enable and disable actions.
+
+### Changed
+
+- Optimized for MODX 2.3.
+- Improved processors.
+- Disabled plugin and system settings.
+- Improved UI.

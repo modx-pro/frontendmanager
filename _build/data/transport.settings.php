@@ -25,7 +25,7 @@ $tmp = array(
 	),
 	'frontend_offset' => array(
 		'xtype' => 'combo-boolean',
-		'value' => false,
+		'value' => '0',
 		'area' => 'frontendmanager_frontend',
 	),
 	'contenttypes' => array(

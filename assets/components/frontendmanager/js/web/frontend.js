@@ -32,6 +32,9 @@ const frontendManager = {
 				e.preventDefault();
 				document.cookie = `${cookieKey}=${document.body.classList.contains(cookieKey) ? '' : '1'}`;
 				document.body.classList.toggle(cookieKey);
+				if (frontendManagerConfig.offset) {
+					this.updatePanelHeight();
+				}
 			}));
 
 		this.createModal();
@@ -39,11 +42,16 @@ const frontendManager = {
 
 		if (frontendManagerConfig.offset) {
 			document.body.classList.add('fm-offset');
-			this.updatePanelOffset();
-			window.addEventListener('resize', () => this.updatePanelOffset());
+			this.updatePanelHeight();
+			if (window.ResizeObserver) {
+				new ResizeObserver(() => this.updatePanelHeight()).observe(this.panel);
+			}
+			else {
+				window.addEventListener('resize', () => this.updatePanelHeight());
+			}
 		}
 	},
-	updatePanelOffset() {
+	updatePanelHeight() {
 		const height = this.panel.getBoundingClientRect().height;
 		document.documentElement.style.setProperty('--fm-panel-height', `${height}px`);
 	},
