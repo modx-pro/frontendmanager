@@ -36,6 +36,8 @@ class frontendManager {
 
 		$this->pdoTools = $this->modx->getService('pdoFetch');
 		$this->pdoTools->setConfig($this->config);
+		// The panel chunk is written in Fenom syntax: do not depend on pdotools_fenom_default.
+		$this->pdoTools->config['useFenom'] = true;
 	}
 
 
