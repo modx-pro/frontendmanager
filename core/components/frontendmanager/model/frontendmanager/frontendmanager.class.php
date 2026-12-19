@@ -87,10 +87,63 @@ class frontendManager {
 
 		// The panel chunk is written in Fenom syntax: do not depend on pdotools_fenom_default.
 		$this->pdoTools->config['useFenom'] = true;
-		$chunk_fm = $this->pdoTools->getChunk($this->modx->getOption('frontendmanager_frontend_tpl', NULL, 'tpl.frontendmanager.panel'), [
-			'orders_url' => $this->getOrdersUrl(),
-			'can_clear_cache' => $this->modx->hasPermission('empty_cache'),
-		]);
+
+		$managerUrl = $this->modx->getOption('manager_url', null, MODX_MANAGER_URL);
+		$resourceId = $this->modx->resource ? $this->modx->resource->get('id') : 0;
+		$items = [
+			[
+				'url' => $managerUrl . '?a=resource/update&id=' . $resourceId,
+				'icon' => 'edit',
+				'label' => 'frontendmanager_btn_edit',
+				'action' => 'iframe',
+			],
+			[
+				'url' => $managerUrl . '?a=security/user',
+				'icon' => 'user',
+				'label' => 'frontendmanager_btn_users',
+				'action' => 'iframe',
+			],
+		];
+		$ordersUrl = $this->getOrdersUrl();
+		if ($ordersUrl !== '') {
+			$items[] = [
+				'url' => $ordersUrl,
+				'icon' => 'ms2',
+				'label' => 'frontendmanager_btn_ms2',
+				'action' => 'iframe',
+			];
+		}
+		$items[] = [
+			'url' => $managerUrl . '?id=0&a=context/update&key=' . $this->modx->context->key,
+			'icon' => 'context',
+			'label' => 'frontendmanager_btn_context',
+			'action' => 'iframe',
+		];
+		$items[] = [
+			'url' => $managerUrl . '?a=system/settings',
+			'icon' => 'settings',
+			'label' => 'frontendmanager_btn_settings',
+			'action' => 'iframe',
+		];
+		$items[] = [
+			'url' => $managerUrl . '?a=system/event',
+			'icon' => 'log',
+			'label' => 'frontendmanager_btn_log',
+			'action' => 'iframe',
+		];
+		if ($this->modx->hasPermission('empty_cache')) {
+			$items[] = [
+				'url' => '#',
+				'icon' => 'cache',
+				'label' => 'frontendmanager_btn_cache',
+				'action' => 'cache',
+			];
+		}
+
+		$chunk_fm = $this->pdoTools->getChunk(
+			$this->modx->getOption('frontendmanager_frontend_tpl', NULL, 'tpl.frontendmanager.panel'),
+			['items' => $items]
+		);
 
 		$assets = join(PHP_EOL, $assets);
 

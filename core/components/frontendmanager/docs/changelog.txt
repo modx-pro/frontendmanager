@@ -13,6 +13,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### Changed
 
+- Меню панели FM собирается из массива элементов и рендерится Fenom-циклом вместо захардкоженных ссылок (#50).
 - Поддержка MODX 3: README больше не ограничивает версию MODX сверху (#30).
 - Билдер переработан: единый `_build/build.php`, `_build/config.inc.php`, `_build/elements/` и `_build/resolvers/`.
 - Минимальные требования: MODX 2.7 и PHP 7.4.
