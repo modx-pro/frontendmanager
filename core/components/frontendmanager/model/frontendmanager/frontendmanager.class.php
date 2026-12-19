@@ -72,6 +72,8 @@ class frontendManager {
 		$assets[] = '<script defer>frontendManagerConfig=' . $this->modx->toJSON($config_js) . ';</script>';
 		$assets[] = '<script src="' . $this->config['jsUrl'].'web/'.$this->modx->getOption('frontendmanager_frontend_js', NULL, 'frontend.js') . '" defer></script>';
 
+		// The panel chunk is written in Fenom syntax: do not depend on pdotools_fenom_default.
+		$this->pdoTools->config['useFenom'] = true;
 		$chunk_fm = $this->pdoTools->getChunk($this->modx->getOption('frontendmanager_frontend_tpl', NULL, 'tpl.frontendmanager.panel'), ['orders_url' => $this->getOrdersUrl()]);
 
 		$assets = join(PHP_EOL, $assets);
