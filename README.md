@@ -37,7 +37,8 @@ All options are available in the MODX system settings (the **Frontend** and **Ma
 
 | Setting | Description | Default |
 | --- | --- | --- |
-| `frontendmanager_frontend_position` | Panel position: `top` or `bottom`. | `top` |
+| `frontendmanager_frontend_position` | Panel position: `top` or `bottom` (other values fall back to `top`). | `top` |
+| `frontendmanager_frontend_index` | Panel z-index. | `1040` |
 | `frontendmanager_frontend_offset` | Shift the page by the panel height so the panel does not overlap the content. With the `bottom` position the padding is added at the bottom. | Off |
 | `frontendmanager_frontend_hover` | Reveal the hidden panel when hovering the mode button or focusing inside the menu. | Off |
 | `frontendmanager_contenttypes` | Content types the panel is rendered for, comma-separated. | `1` |
