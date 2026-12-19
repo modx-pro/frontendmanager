@@ -1,5 +1,9 @@
 # Build output
 _packages/
 
+# Test tooling
+vendor/
+.phpunit.result.cache
+
 # Editor and OS files
 .DS_Store
