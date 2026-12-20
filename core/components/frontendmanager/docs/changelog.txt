@@ -11,6 +11,10 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [2.1.0-pl] - 2026-12-20
 
+### Fixed
+
+- Списки в настройках (`active_groups`, `ignore_resources`, `ignore_templates`) разбираются с trim: пробел после запятой больше не ломает совпадение, пустой `active_groups` означает всех mgr-пользователей (#95).
+
 ### Added
 
 - Системная настройка `frontendmanager_frontend_index`: z-index панели (по умолчанию 1040) (#76).

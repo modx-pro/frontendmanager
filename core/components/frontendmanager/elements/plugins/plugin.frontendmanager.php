@@ -1,9 +1,11 @@
 <?php
 if (!$modx->user->hasSessionContext('mgr')) return;
-if (!$modx->user->isMember(explode(',', $modx->getOption('frontendmanager_active_groups', null, '')))) return;
+require_once MODX_CORE_PATH . 'components/frontendmanager/model/frontendmanager/frontendmanager.class.php';
+$allowedGroups = frontendManager::parseList($modx->getOption('frontendmanager_active_groups', null, ''));
+if ($allowedGroups && !$modx->user->isMember($allowedGroups)) return;
 if ($modx->resource) {
-	if (in_array($modx->resource->get('id'), explode(',', $modx->getOption('frontendmanager_ignore_resources', null, '')))) return;
-	if (in_array($modx->resource->get('template'), explode(',', $modx->getOption('frontendmanager_ignore_templates', null, '')))) return;
+	if (in_array($modx->resource->get('id'), frontendManager::parseList($modx->getOption('frontendmanager_ignore_resources', null, '')))) return;
+	if (in_array($modx->resource->get('template'), frontendManager::parseList($modx->getOption('frontendmanager_ignore_templates', null, '')))) return;
 }
 switch ($modx->event->name) {
     case 'OnWebPagePrerender':

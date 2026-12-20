@@ -44,7 +44,7 @@
 | `frontendmanager_contenttypes` | Типы содержимого для вывода панели, через запятую. | `1` |
 | `frontendmanager_ignore_templates` | Игнорировать ресурсы с указанными шаблонами (ID через запятую). | |
 | `frontendmanager_ignore_resources` | Игнорировать указанные ресурсы (ID через запятую). | |
-| `frontendmanager_active_groups` | Выводить панель только указанным группам пользователей. | `Administrator` |
+| `frontendmanager_active_groups` | Выводить панель только указанным группам пользователей (через запятую, пусто означает всех пользователей админки). | `Administrator` |
 | `frontendmanager_orders_url` | Ссылка на заказы. Если пусто, определяется по установленному MiniShop2/MiniShop3; без магазина пункт скрыт. | |
 | `frontendmanager_frontend_tpl` | Чанк панели для фронтенда. | `tpl.frontendmanager` |
 | `frontendmanager_frontend_css` | Файл стилей для фронтенда. | `frontend.css` |
