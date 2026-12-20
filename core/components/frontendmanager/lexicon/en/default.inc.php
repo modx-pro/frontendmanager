@@ -29,7 +29,7 @@ $_lang['setting_frontendmanager_ignore_templates_desc'] = 'Do not display a pane
 $_lang['setting_frontendmanager_ignore_resources'] = 'Ignore resources';
 $_lang['setting_frontendmanager_ignore_resources_desc'] = 'Do not display the panel for the specified resources. Separated by commas.';
 $_lang['setting_frontendmanager_active_groups'] = 'Display for groups';
-$_lang['setting_frontendmanager_active_groups_desc'] = 'Display the panel only for the specified user groups. Comma-separated. Empty value: all manager users.';
+$_lang['setting_frontendmanager_active_groups_desc'] = 'Display the panel only for the specified user groups. Comma-separated. Empty value: all manager users. Administrator by default.';
 
 $_lang['frontendmanager_btn_edit'] = 'Edit';
 $_lang['frontendmanager_btn_users'] = 'Users';

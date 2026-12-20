@@ -9,7 +9,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### Fixed
 
-- Списки в настройках (`active_groups`, `ignore_resources`, `ignore_templates`) разбираются с trim: пробел после запятой больше не ломает совпадение, пустой `active_groups` означает всех mgr-пользователей (#95).
+- Списки в настройках (`active_groups`, `ignore_resources`, `ignore_templates`, `contenttypes`) разбираются с trim: пробел после запятой больше не ломает совпадение. Пустой `active_groups` теперь означает всех mgr-пользователей, раньше панель не видел никто (#95).
 - Release workflow: checkout перед `gh release create`, экшены обновлены до версий на Node 24 (#93).
 
 ### Added

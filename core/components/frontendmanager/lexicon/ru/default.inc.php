@@ -29,7 +29,7 @@ $_lang['setting_frontendmanager_ignore_templates_desc'] = 'Не выводить
 $_lang['setting_frontendmanager_ignore_resources'] = 'Игнорировать ресурсы';
 $_lang['setting_frontendmanager_ignore_resources_desc'] = 'Не выводить панель у указанных ресурсов. Через запятую.';
 $_lang['setting_frontendmanager_active_groups'] = 'Выводить для групп';
-$_lang['setting_frontendmanager_active_groups_desc'] = 'Выводить панель только у указанных групп пользователей. Через запятую. Пустое значение: всем пользователям с доступом в админку.';
+$_lang['setting_frontendmanager_active_groups_desc'] = 'Выводить панель только у указанных групп пользователей. Через запятую. Пустое значение: всем пользователям с доступом в админку. По умолчанию Administrator.';
 
 $_lang['frontendmanager_btn_edit'] = 'Редактировать';
 $_lang['frontendmanager_btn_users'] = 'Пользователи';

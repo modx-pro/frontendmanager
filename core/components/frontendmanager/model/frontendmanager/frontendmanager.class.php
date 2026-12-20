@@ -116,7 +116,11 @@ class frontendManager {
 	 * @return array
 	 */
 	public static function parseList($value) {
-		return array_values(array_filter(array_map('trim', explode(',', (string)$value))));
+		$values = array_map('trim', explode(',', (string)$value));
+
+		return array_values(array_filter($values, function ($item) {
+			return $item !== '';
+		}));
 	}
 
 	/**
