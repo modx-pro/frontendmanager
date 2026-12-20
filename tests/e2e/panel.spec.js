@@ -44,6 +44,20 @@ test('the mode button hides and reveals the panel', async ({ page }) => {
   await expect(body).not.toHaveClass(/fm-hide/);
 });
 
+test('ctrl+click on the MODX icon does not toggle the panel', async ({ page }) => {
+  const modifier = process.platform === 'darwin' ? 'Meta' : 'Control';
+  // The browser opens a new tab for the manager link; headless may suppress it.
+  const popupPromise = page.waitForEvent('popup', { timeout: 3000 }).catch(() => null);
+  await page.locator('.fm-mode').click({ modifiers: [modifier] });
+  const popup = await popupPromise;
+  if (popup) {
+    await popup.close();
+  }
+
+  // The click handler must not prevent the default link action nor hide the panel.
+  await expect(page.locator('body')).not.toHaveClass(/fm-hide/);
+});
+
 test('clearing the cache from the panel reloads the page', async ({ page }) => {
   const link = page.locator('a[data-action="cache"]');
   if (await link.count() === 0) {
