@@ -1,6 +1,7 @@
 <?php
 class frontendManager {
 	const DEFAULT_INDEX = 1040;
+	const DEFAULT_CHUNK = 'tpl.frontendmanager';
 
 	/** @var modX $modx */
 	public $modx;
@@ -95,7 +96,7 @@ class frontendManager {
 
 		$ordersUrl = $this->getOrdersUrl();
 		$chunk_fm = $this->pdoTools->getChunk(
-			$this->modx->getOption('frontendmanager_frontend_tpl', NULL, 'tpl.frontendmanager.panel'),
+			$this->modx->getOption('frontendmanager_frontend_tpl', NULL, self::DEFAULT_CHUNK),
 			[
 				'items' => $this->getPanelItems($ordersUrl),
 				// Kept for custom chunks written for earlier versions.
