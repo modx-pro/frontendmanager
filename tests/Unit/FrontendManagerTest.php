@@ -44,6 +44,19 @@ class FrontendManagerTest extends TestCase
         );
     }
 
+    public function testDefaultChunkIsPackaged()
+    {
+        $root = dirname(__DIR__, 2);
+        $chunks = include $root . '/_build/elements/chunks.php';
+        $settings = include $root . '/_build/elements/settings.php';
+
+        $this->assertArrayHasKey(frontendManager::DEFAULT_CHUNK, $chunks);
+        $this->assertSame(frontendManager::DEFAULT_CHUNK, $settings['frontendmanager_frontend_tpl']['value']);
+        $this->assertFileExists(
+            $root . '/core/components/frontendmanager/elements/chunks/chunk.' . $chunks[frontendManager::DEFAULT_CHUNK]['file'] . '.tpl'
+        );
+    }
+
     public function testParseList()
     {
         $this->assertSame(['Administrator', 'Manager'], frontendManager::parseList(' Administrator, Manager '));
