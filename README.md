@@ -9,9 +9,9 @@
 
 [Русская версия](README.ru.md) | **English**
 
-**FrontendManager (FM)** brings the MODX Revolution manager to the frontend of your site. The panel lets a logged-in manager edit the current page, open users, context settings, system settings or the error log, and clear the cache in a modal iframe, without leaving the page he is looking at.
+**FrontendManager (FM)** brings the MODX Revolution manager to the frontend of your site. The panel lets a logged-in manager edit the current page, manage users, context settings, system settings or the error log in a modal iframe, and clear the cache, without leaving the page they are looking at.
 
-The menu follows the MODX permissions of the user, so a content editor sees only the sections he can open. The manager frame is loaded with a bit of CSS that hides the unnecessary blocks.
+The panel is rendered only for the user groups from `frontendmanager_active_groups`, and its menu items follow the MODX permissions of the user, so a content editor sees only the sections they can open. The manager frame is loaded with a bit of CSS that hides the unnecessary blocks.
 
 ## Contents
 
@@ -90,7 +90,7 @@ return [
     [
         'url' => '/manager/?a=system/info',
         'icon' => 'settings', // the fm-icon-{icon} class of the panel
-        'label' => 'frontendmanager_btn_settings', // a lexicon key
+        'label' => 'myplugin_btn_info', // a lexicon key of your plugin
         'action' => 'iframe', // iframe opens the URL in the modal, cache clears the cache
     ],
 ];

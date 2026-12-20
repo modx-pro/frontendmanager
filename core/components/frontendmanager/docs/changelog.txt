@@ -5,10 +5,6 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
-### Changed
-
-- README переработан: SEO-вступление, оглавление, бейджи релиза и CI, разделы «Расширение» с событием `OnFrontendManagerPanelItems`, «Участие» и синхронная русская версия (#72).
-
 ## [2.1.1-pl] - 2026-12-20
 
 ### Fixed
