@@ -14,7 +14,8 @@
   },
   "globals": {
     "frontendManagerConfig": "readonly",
-    "Ext": "readonly"
+    "Ext": "readonly",
+    "frontendManager": "readonly"
   },
   "ignorePatterns": [
     "node_modules/**",
