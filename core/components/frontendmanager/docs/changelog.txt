@@ -5,6 +5,10 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+### Fixed
+
+- Release workflow: checkout перед `gh release create`, экшены обновлены до версий на Node 24 (#93).
+
 ## [2.1.0-pl] - 2026-12-20
 
 ### Added
