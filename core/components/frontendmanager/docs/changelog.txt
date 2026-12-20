@@ -5,13 +5,18 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+## [2.1.1-pl] - 2026-12-20
+
+### Fixed
+
+- Ctrl/Cmd/Shift+Click и Enter по иконке MODX открывают менеджер: обработчик кнопки режима больше не отменяет действие ссылки (#97).
+- `frontendManager.open()` корректно добавляет `frame=1` к URL без query-строки (#98).
+- Запасное имя чанка панели совпадает с установленным чанком `tpl.frontendmanager` (#99).
+
 ## [2.1.0-pl] - 2026-12-20
 
 ### Fixed
 
-- Запасное имя чанка панели совпадает с установленным чанком `tpl.frontendmanager` (#99).
-- `frontendManager.open()` корректно добавляет `frame=1` к URL без query-строки (#98).
-- Ctrl/Cmd/Shift+Click и Enter по иконке MODX открывают менеджер: обработчик кнопки режима больше не отменяет действие ссылки (#97).
 - Списки в настройках (`active_groups`, `ignore_resources`, `ignore_templates`, `contenttypes`) разбираются с trim: пробел после запятой больше не ломает совпадение. Пустой `active_groups` теперь означает всех mgr-пользователей, раньше панель не видел никто (#95).
 - Release workflow: checkout перед `gh release create`, экшены обновлены до версий на Node 24 (#93).
 

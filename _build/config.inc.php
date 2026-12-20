@@ -15,7 +15,7 @@ if (!defined('MODX_CORE_PATH')) {
 return [
     'name' => 'frontendManager',
     'name_lower' => 'frontendmanager',
-    'version' => '2.1.0',
+    'version' => '2.1.1',
     'release' => 'pl',
     // Install package to site right after build; PKG_DIST=1 only builds it
     'install' => !getenv('PKG_DIST'),
