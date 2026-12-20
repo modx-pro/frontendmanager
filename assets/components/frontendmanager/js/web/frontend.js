@@ -179,6 +179,13 @@ const frontendManager = {
 			})
 			.catch((error) => window.alert(error.message));
 	},
+	addFrameParam(url) {
+		const hashIndex = url.indexOf('#');
+		const hash = hashIndex === -1 ? '' : url.slice(hashIndex);
+		const base = hashIndex === -1 ? url : url.slice(0, hashIndex);
+
+		return base + (base.indexOf('?') === -1 ? '?' : '&') + 'frame=1' + hash;
+	},
 	open(url) {
 		if (document.body.contains(this.modal)) {
 			return;
@@ -187,7 +194,7 @@ const frontendManager = {
 		const scrollPadding = window.innerWidth - document.documentElement.clientWidth;
 
 		this.previousFocus = document.activeElement;
-		this.iframe.src = url + '&frame=1';
+		this.iframe.src = this.addFrameParam(url);
 		// Keep the keyboard focus inside the dialog in browsers that support inert.
 		this.inertElements = [];
 		[...document.body.children].forEach((el) => {

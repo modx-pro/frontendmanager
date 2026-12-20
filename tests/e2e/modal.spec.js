@@ -2,11 +2,13 @@
 const { test, expect } = require('@playwright/test');
 const { login } = require('./support');
 
-test('the modal is a labelled dialog and keeps the focus', async ({ page }) => {
-  test.setTimeout(60000);
+test.beforeEach(async ({ page }) => {
   await login(page);
   await page.goto('/');
+});
 
+test('the modal is a labelled dialog and keeps the focus', async ({ page }) => {
+  test.setTimeout(60000);
   const opener = page.locator('.fm-row a[href*="system/settings"]');
   await opener.click();
 
@@ -33,4 +35,19 @@ test('the modal is a labelled dialog and keeps the focus', async ({ page }) => {
   await expect(page.locator('#fm-modal')).toHaveCount(0);
   await expect(opener).toBeFocused();
   expect(await page.evaluate(() => document.querySelector('.fm-panel').inert)).toBe(false);
+});
+
+test('open() appends frame=1 to any URL', async ({ page }) => {
+  const cases = [
+    ['/manager/', '/manager/?frame=1'],
+    ['/manager/?a=welcome', '/manager/?a=welcome&frame=1'],
+    ['/manager/#section', '/manager/?frame=1#section'],
+  ];
+
+  for (const [input, expected] of cases) {
+    await page.evaluate((url) => frontendManager.open(url), input);
+    expect(await page.locator('#fm-modal iframe').getAttribute('src')).toBe(expected);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#fm-modal')).toHaveCount(0);
+  }
 });
