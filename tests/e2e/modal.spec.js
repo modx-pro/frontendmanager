@@ -34,3 +34,12 @@ test('the modal is a labelled dialog and keeps the focus', async ({ page }) => {
   await expect(opener).toBeFocused();
   expect(await page.evaluate(() => document.querySelector('.fm-panel').inert)).toBe(false);
 });
+
+test('open() adds frame=1 to a URL without a query string', async ({ page }) => {
+  await login(page);
+  await page.goto('/');
+  await page.evaluate(() => window.frontendManager.open('/manager/'));
+  const src = await page.locator('#fm-modal iframe').getAttribute('src');
+  expect(src).toBe('/manager/?frame=1');
+  await page.keyboard.press('Escape');
+});

@@ -187,7 +187,7 @@ const frontendManager = {
 		const scrollPadding = window.innerWidth - document.documentElement.clientWidth;
 
 		this.previousFocus = document.activeElement;
-		this.iframe.src = url + '&frame=1';
+		this.iframe.src = url + (url.indexOf('?') === -1 ? '?' : '&') + 'frame=1';
 		// Keep the keyboard focus inside the dialog in browsers that support inert.
 		this.inertElements = [];
 		[...document.body.children].forEach((el) => {
