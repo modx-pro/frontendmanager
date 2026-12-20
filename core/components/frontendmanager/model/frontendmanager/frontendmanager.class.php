@@ -111,6 +111,19 @@ class frontendManager {
 	}
 
 	/**
+	 * Parses a comma-separated system setting: trims the values and drops the empty ones.
+	 * @param string $value
+	 * @return array
+	 */
+	public static function parseList($value) {
+		$values = array_map('trim', explode(',', (string)$value));
+
+		return array_values(array_filter($values, function ($item) {
+			return $item !== '';
+		}));
+	}
+
+	/**
 	 * Only top and bottom are supported.
 	 * @param string $position
 	 * @return string

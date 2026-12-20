@@ -44,6 +44,16 @@ class FrontendManagerTest extends TestCase
         );
     }
 
+    public function testParseList()
+    {
+        $this->assertSame(['Administrator', 'Manager'], frontendManager::parseList(' Administrator, Manager '));
+        $this->assertSame([], frontendManager::parseList(''));
+        $this->assertSame([], frontendManager::parseList('   '));
+        $this->assertSame(['a', 'b'], frontendManager::parseList('a,, b'));
+        $this->assertSame(['1', '2'], frontendManager::parseList('1,2'));
+        $this->assertSame(['0'], frontendManager::parseList('0'));
+    }
+
     public function testNormalizePosition()
     {
         $this->assertSame('bottom', frontendManager::normalizePosition('bottom'));

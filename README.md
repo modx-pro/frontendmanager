@@ -44,7 +44,7 @@ All options are available in the MODX system settings (the **Frontend** and **Ma
 | `frontendmanager_contenttypes` | Content types the panel is rendered for, comma-separated. | `1` |
 | `frontendmanager_ignore_templates` | Ignore resources with these templates (IDs, comma-separated). | |
 | `frontendmanager_ignore_resources` | Ignore these resources (IDs, comma-separated). | |
-| `frontendmanager_active_groups` | Render the panel only for these user groups. | `Administrator` |
+| `frontendmanager_active_groups` | Render the panel only for these user groups (comma-separated, empty means all manager users). | `Administrator` |
 | `frontendmanager_orders_url` | Orders page URL. When empty, it is detected from the installed MiniShop2/MiniShop3; without a shop the item is hidden. | |
 | `frontendmanager_frontend_tpl` | Frontend panel chunk. | `tpl.frontendmanager` |
 | `frontendmanager_frontend_css` | Frontend styles file. | `frontend.css` |

@@ -1,23 +1,25 @@
 <?php
 if (!$modx->user->hasSessionContext('mgr')) return;
-if (!$modx->user->isMember(explode(',', $modx->getOption('frontendmanager_active_groups', null, '')))) return;
+$corePath = $modx->getOption('frontendmanager_core_path', null, MODX_CORE_PATH . 'components/frontendmanager/');
+require_once $corePath . 'model/frontendmanager/frontendmanager.class.php';
+$allowedGroups = frontendManager::parseList($modx->getOption('frontendmanager_active_groups', null, ''));
+if ($allowedGroups && !$modx->user->isMember($allowedGroups)) return;
 if ($modx->resource) {
-	if (in_array($modx->resource->get('id'), explode(',', $modx->getOption('frontendmanager_ignore_resources', null, '')))) return;
-	if (in_array($modx->resource->get('template'), explode(',', $modx->getOption('frontendmanager_ignore_templates', null, '')))) return;
+	if (in_array($modx->resource->get('id'), frontendManager::parseList($modx->getOption('frontendmanager_ignore_resources', null, '')))) return;
+	if (in_array($modx->resource->get('template'), frontendManager::parseList($modx->getOption('frontendmanager_ignore_templates', null, '')))) return;
 }
 switch ($modx->event->name) {
     case 'OnWebPagePrerender':
 	if (!$modx->resource->get('template')) break;
-        $frontendManager = $modx->getService('frontendmanager','frontendManager', MODX_CORE_PATH . 'components/frontendmanager/model/frontendmanager/', array());
+        $frontendManager = $modx->getService('frontendmanager','frontendManager', $corePath . 'model/frontendmanager/', array());
         if(!$frontendManager) return;
-	$contentTypes = explode(',', $modx->getOption('frontendmanager_contenttypes'));
+	$contentTypes = frontendManager::parseList($modx->getOption('frontendmanager_contenttypes', null, ''));
         if (in_array($modx->resource->content_type, $contentTypes)) {
 		$modx->resource->_output .=  $frontendManager->initialize($modx->context->key);
         }
         break;
     case 'OnBeforeManagerPageInit':
         if (!empty($_GET['frame'])) {
-		require_once MODX_CORE_PATH . 'components/frontendmanager/model/frontendmanager/frontendmanager.class.php';
 		$managerCss = 'mgr/' . $modx->getOption('frontendmanager_manager_css', NULL, 'manager.css');
 		$managerJs = 'mgr/' . $modx->getOption('frontendmanager_manager_js', NULL, 'manager.js');
 		$modx->regClientCSS(frontendManager::versionAssetUrl(
