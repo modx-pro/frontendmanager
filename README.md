@@ -1,31 +1,47 @@
 # FrontendManager
 
+[![Release](https://img.shields.io/github/v/release/modx-pro/frontendmanager)](https://github.com/modx-pro/frontendmanager/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/modx-pro/frontendmanager/ci.yml?branch=master&label=CI)](https://github.com/modx-pro/frontendmanager/actions/workflows/ci.yml)
 [![MODX Revolution](https://img.shields.io/badge/MODX-2.7%2B-2F4150?logo=modx&logoColor=white)](https://modx.com/)
 [![PHP](https://img.shields.io/badge/PHP-7.4%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
 [![pdoTools](https://img.shields.io/badge/pdoTools-required-3B5C69)](https://github.com/modx-pro/pdoTools)
 [![License](https://img.shields.io/badge/license-GPL--2.0-blue)](core/components/frontendmanager/docs/license.txt)
 
-Russian version: [README.ru.md](README.ru.md).
+[Русская версия](README.ru.md) | **English**
 
-**FrontendManager (FM)** is a **MODX Revolution** management panel rendered right on the frontend of the site: quick access to page editing, users, context settings and other manager sections in a modal iframe, without leaving the page.
+**FrontendManager (FM)** brings the MODX Revolution manager to the frontend of your site. The panel lets a logged-in manager edit the current page, manage users, context settings, system settings or the error log in a modal iframe, and clear the cache, without leaving the page they are looking at.
 
-The component loads the manager frame and injects a bit of CSS to hide the unnecessary blocks.
+The panel is rendered only for the user groups from `frontendmanager_active_groups`, and its menu items follow the MODX permissions of the user, so a content editor sees only the sections they can open. The manager frame is loaded with a bit of CSS that hides the unnecessary blocks.
+
+## Contents
+
+- [Features](#features)
+- [Screenshots](#screenshots)
+- [Installation](#installation)
+- [Settings](#settings)
+- [Opening the manager](#opening-the-manager)
+- [Extending](#extending)
+- [Opening your own links in the panel](#opening-your-own-links-in-the-panel)
+- [Development](#development)
+- [Requirements](#requirements)
+- [Contributing](#contributing)
+- [License](#license)
 
 ## Features
 
-- Edit the current page
-- Users
-- Orders (MiniShop2 / MiniShop3)
-- Context settings
-- System settings
-- Error log
-- Clear cache
+- Edit the current page.
+- Manage users.
+- Open MiniShop2 or MiniShop3 orders, when a shop is installed.
+- Edit the current context settings.
+- Open the system settings.
+- Read the error log.
+- Clear the site cache.
 
 ## Screenshots
 
-![FrontendManager modal window](https://github.com/alexsoin/modx-frontendmanager/assets/3787132/6f7c3b30-cda5-4d5f-a2a9-f8a719ddbd0b)
+![FrontendManager modal window with the MODX manager](https://github.com/alexsoin/modx-frontendmanager/assets/3787132/6f7c3b30-cda5-4d5f-a2a9-f8a719ddbd0b)
 
-![FrontendManager panel](https://github.com/alexsoin/modx-frontendmanager/assets/3787132/67f78c0a-9dd1-41b0-9464-f736b268a276)
+![FrontendManager panel with the manager sections](https://github.com/alexsoin/modx-frontendmanager/assets/3787132/67f78c0a-9dd1-41b0-9464-f736b268a276)
 
 ## Installation
 
@@ -55,7 +71,8 @@ All options are available in the MODX system settings (the **Frontend** and **Ma
 Package elements:
 
 - Chunk `tpl.frontendmanager` renders the panel and its links.
-- Plugin `frontendmanager` injects the panel into the page (for users logged into the manager).
+- Plugin `frontendmanager` injects the panel into the page and loads the manager assets (for users logged into the manager).
+- Connector `assets/components/frontendmanager/connector.php` clears the cache for the panel.
 
 ## Opening the manager
 
@@ -63,7 +80,25 @@ To open the manager, click the `MODX` icon in the panel with the middle mouse bu
 
 ![MODX icon in the FrontendManager panel](https://github.com/alexsoin/modx-frontendmanager/assets/3787132/615b87dd-226c-4247-a5f6-0d2af37fcbb4)
 
-## Extra
+## Extending
+
+A plugin on the `OnFrontendManagerPanelItems` event can add its own items to the panel menu. Return an array of items:
+
+```php
+// Plugin code, event OnFrontendManagerPanelItems
+return [
+    [
+        'url' => '/manager/?a=system/info',
+        'icon' => 'settings', // the fm-icon-{icon} class of the panel
+        'label' => 'myplugin_btn_info', // a lexicon key of your plugin
+        'action' => 'iframe', // iframe opens the URL in the modal, cache clears the cache
+    ],
+];
+```
+
+An item needs at least `url` and `label`; `icon` defaults to `edit`, `action` to `iframe`.
+
+## Opening your own links in the panel
 
 The iframe can open not only the links of the FrontendManager panel but any manager page. For example, you can render an edit link for the administrator next to every article in an article catalog and edit them right from the list:
 
@@ -92,6 +127,11 @@ The iframe can open not only the links of the FrontendManager panel but any mana
 ### Browsers
 
 The panel targets modern browsers: it needs ES2019+, `fetch`, and `:scope` in JS selectors; the CSS uses custom properties and flexbox `gap`. `ResizeObserver` is used when available, with a `resize` fallback. Internet Explorer is not supported.
+
+## Contributing
+
+- [CONTRIBUTING.md](CONTRIBUTING.md) - the checks to run before a pull request.
+- [SECURITY.md](SECURITY.md) - report a vulnerability privately.
 
 ## License
 
