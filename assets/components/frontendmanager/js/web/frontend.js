@@ -37,6 +37,10 @@ const frontendManager = {
 
 		document.querySelectorAll(`.${className.modeButton}`)
 			.forEach((i) => i.addEventListener('click', (e) => {
+				// Ctrl/Cmd/Shift+click and Enter (detail 0) follow the manager link.
+				if (e.detail === 0 || e.ctrlKey || e.metaKey || e.shiftKey) {
+					return;
+				}
 				e.preventDefault();
 				const hidden = document.body.classList.contains(cookieKey);
 				this.setCookie(cookieKey, hidden ? '' : '1');

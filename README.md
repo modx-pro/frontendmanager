@@ -59,7 +59,7 @@ Package elements:
 
 ## Opening the manager
 
-To open the manager, click the `MODX` icon in the panel with the middle mouse button, or with `ctrl+click`:
+To open the manager, click the `MODX` icon in the panel with the middle mouse button, or with `ctrl+click` (`cmd+click` on macOS):
 
 ![MODX icon in the FrontendManager panel](https://github.com/alexsoin/modx-frontendmanager/assets/3787132/615b87dd-226c-4247-a5f6-0d2af37fcbb4)
 

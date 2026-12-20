@@ -59,7 +59,7 @@
 
 ## Переход в админку
 
-Чтобы открыть админку, нажмите на иконку `MODX` в панели средней кнопкой мыши или с `ctrl+click`:
+Чтобы открыть админку, нажмите на иконку `MODX` в панели средней кнопкой мыши или с `ctrl+click` (`cmd+click` на macOS):
 
 ![иконка MODX в панели управления FrontendManager](https://github.com/alexsoin/modx-frontendmanager/assets/3787132/615b87dd-226c-4247-a5f6-0d2af37fcbb4)
 
