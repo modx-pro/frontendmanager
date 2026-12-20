@@ -8,5 +8,8 @@ node_modules/
 test-results/
 playwright-report/
 
+# Local temp scripts
+.tmp-*
+
 # Editor and OS files
 .DS_Store
