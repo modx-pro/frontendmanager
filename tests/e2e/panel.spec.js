@@ -44,7 +44,7 @@ test('the mode button hides and reveals the panel', async ({ page }) => {
   await expect(body).not.toHaveClass(/fm-hide/);
 });
 
-test('ctrl+click on the MODX icon does not toggle the panel', async ({ page }) => {
+test('modifier or keyboard click on the MODX icon does not toggle the panel', async ({ page }) => {
   const modifier = process.platform === 'darwin' ? 'Meta' : 'Control';
   // The browser opens a new tab for the manager link; headless may suppress it.
   const popupPromise = page.waitForEvent('popup', { timeout: 3000 }).catch(() => null);
@@ -52,6 +52,15 @@ test('ctrl+click on the MODX icon does not toggle the panel', async ({ page }) =
   const popup = await popupPromise;
   if (popup) {
     await popup.close();
+  }
+
+  // Enter follows the link too (detail 0), it must not hide the panel either.
+  await page.locator('.fm-mode').focus();
+  const enterPopup = page.waitForEvent('popup', { timeout: 3000 }).catch(() => null);
+  await page.keyboard.press('Enter');
+  const tab = await enterPopup;
+  if (tab) {
+    await tab.close();
   }
 
   // The click handler must not prevent the default link action nor hide the panel.

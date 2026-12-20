@@ -37,8 +37,8 @@ const frontendManager = {
 
 		document.querySelectorAll(`.${className.modeButton}`)
 			.forEach((i) => i.addEventListener('click', (e) => {
-				// Ctrl/Cmd/Shift+click opens the manager in a new tab: keep the link default.
-				if (e.ctrlKey || e.metaKey || e.shiftKey) {
+				// Ctrl/Cmd/Shift+click and Enter (detail 0) follow the manager link.
+				if (e.detail === 0 || e.ctrlKey || e.metaKey || e.shiftKey) {
 					return;
 				}
 				e.preventDefault();
