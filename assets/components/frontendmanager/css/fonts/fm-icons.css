@@ -4,7 +4,7 @@
   	*/
 
 @font-face {
-  font-family: "Flaticon";
+  font-family: "fm-icons";
   src: url("./Flaticon.eot");
   src: url("./Flaticon.eot?#iefix") format("embedded-opentype"),
        url("./Flaticon.woff") format("woff"),
@@ -16,14 +16,14 @@
 
 @media screen and (-webkit-min-device-pixel-ratio:0) {
   @font-face {
-    font-family: "Flaticon";
+    font-family: "fm-icons";
     src: url("./Flaticon.svg#Flaticon") format("svg");
   }
 }
 
 [class^="fm-icon-"]:before, [class*=" fm-icon-"]:before,
 [class^="fm-icon-"]:after, [class*=" fm-icon-"]:after {
-  font-family: Flaticon;
+  font-family: "fm-icons";
         font-size: 20px;
 font-style: normal;
 margin-left: 20px;
