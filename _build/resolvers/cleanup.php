@@ -10,6 +10,10 @@ $modx = $transport->xpdo;
 
 // The file resolver does not delete files that are no longer in the package.
 $file = MODX_ASSETS_PATH . 'components/frontendmanager/css/fonts/flaticon.html';
+$legacyIconCss = MODX_ASSETS_PATH . 'components/frontendmanager/css/fonts/flaticon.css';
+if (is_file($legacyIconCss) && !@unlink($legacyIconCss)) {
+    $modx->log(modX::LOG_LEVEL_WARN, '[frontendManager] Could not remove the obsolete icon stylesheet at ' . $legacyIconCss);
+}
 if (is_file($file) && !@unlink($file)) {
 	$modx->log(modX::LOG_LEVEL_WARN, '[frontendManager] Could not remove the obsolete font demo at ' . $file);
 }
